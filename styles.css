@@ -1338,22 +1338,23 @@ b, strong { font-weight: 600; }
   filter: drop-shadow(2px 2px 0 var(--accent));
 }
 
-.edge-plus {
-  position: absolute;
-  width: 22px; height: 22px;
-  background: var(--paper);
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  z-index: 3;
-  border-radius: 50%;
-  animation: pulse 2s infinite;
+/* inline "+" insertion handle (sits inside SVG on a selected edge) */
+.edge-plus-svg { cursor: pointer; }
+.edge-plus-svg circle {
+  transition: fill 0.12s, transform 0.12s;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse 2.4s infinite;
 }
-.edge-plus:hover { background: var(--accent); color: var(--paper); }
+.edge-plus-svg:hover circle { fill: var(--accent); }
+.edge-plus-svg:hover .edge-plus-text { fill: var(--paper); }
+.edge-plus-text {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
 
 /* node panel (right side over canvas) */
 .node-panel {
@@ -1365,7 +1366,27 @@ b, strong { font-weight: 600; }
   z-index: 5;
   display: flex; flex-direction: column;
   box-shadow: -4px 0 12px rgba(24,23,18,0.06);
+  transition: transform 0.22s ease;
 }
+.node-panel.hidden { transform: translateX(100%); pointer-events: none; }
+
+.np-reopen {
+  position: absolute;
+  top: 16px; right: 16px;
+  z-index: 6;
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 7px 12px;
+  cursor: pointer;
+  display: none;
+  box-shadow: 2px 2px 0 var(--accent);
+}
+.np-reopen.show { display: inline-flex; align-items: center; gap: 6px; }
+.np-reopen:hover { background: var(--accent); color: var(--paper); }
 .np-head {
   padding: 18px 22px 14px;
   border-bottom: 1px solid var(--rule);

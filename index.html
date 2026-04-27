@@ -1273,11 +1273,17 @@
                 <circle cx="280" cy="420" r="22" fill="#c23b22" stroke="#1a1a17" stroke-width="1.5"/>
                 <text x="280" y="424" text-anchor="middle" class="node-text-light">end ✗</text>
               </g>
-            </svg>
 
-            <!-- floating "+" insertion handle near approved edge (manager → finance) -->
-            <div class="edge-plus" style="left:38%;top:41%">+</div>
+              <!-- inline "+" insertion handle on the selected approved edge (manager → finance) -->
+              <g class="edge-plus-svg" transform="translate(385, 240)">
+                <circle r="10" fill="#f4efe2" stroke="#c23b22" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" class="edge-plus-text">+</text>
+              </g>
+            </svg>
           </div>
+
+          <!-- floating "show panel" handle (visible when panel hidden) -->
+          <button class="np-reopen" aria-label="Show node panel">‹ Manager Review</button>
 
           <!-- node detail panel slides over the right side -->
           <aside class="node-panel">

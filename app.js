@@ -83,9 +83,40 @@
     }
   });
 
-  // close buttons on modal/node panel
+  // close buttons: behavior depends on container
   document.querySelectorAll('.np-close').forEach(btn => {
-    btn.addEventListener('click', () => show('issues'));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const panel = btn.closest('.node-panel');
+      if (panel) {
+        // builder node panel: hide, show reopen handle
+        panel.classList.add('hidden');
+        const reopen = document.querySelector('.np-reopen');
+        if (reopen) reopen.classList.add('show');
+        return;
+      }
+      const modal = btn.closest('.modal');
+      if (modal) { show('issues'); return; }
+    });
+  });
+
+  // reopen builder node panel
+  const reopenBtn = document.querySelector('.np-reopen');
+  if (reopenBtn) {
+    reopenBtn.addEventListener('click', () => {
+      const panel = document.querySelector('.node-panel');
+      if (panel) panel.classList.remove('hidden');
+      reopenBtn.classList.remove('show');
+    });
+  }
+  // clicking any node in the builder canvas reopens the panel (mock — selects that node)
+  document.querySelectorAll('.canvas-svg .cn').forEach(node => {
+    node.addEventListener('click', () => {
+      const panel = document.querySelector('.node-panel');
+      if (panel) panel.classList.remove('hidden');
+      const reopen = document.querySelector('.np-reopen');
+      if (reopen) reopen.classList.remove('show');
+    });
   });
 
   // new-issue modal: step navigation
