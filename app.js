@@ -1,0 +1,131 @@
+// Paperclip mock — sidebar navigation between pages.
+// Static mock; clicking a sidebar item swaps the visible <section.page>.
+
+(function () {
+  const navItems = document.querySelectorAll('.nav-item[data-page]');
+  const pages = document.querySelectorAll('.page[data-page]');
+
+  function show(pageId) {
+    pages.forEach(p => p.classList.toggle('active', p.dataset.page === pageId));
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.page === pageId));
+    // remember
+    try { localStorage.setItem('paperclip:page', pageId); } catch (e) {}
+    // scroll to top of main on switch
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(item.dataset.page);
+    });
+  });
+
+  // initial: restore last or default to 'dashboard'
+  let initial = 'dashboard';
+  try {
+    const saved = localStorage.getItem('paperclip:page');
+    if (saved && document.querySelector(`.page[data-page="${saved}"]`)) initial = saved;
+  } catch (e) {}
+  show(initial);
+
+  // tiny enhancement: clicking an issue row navigates to issue detail
+  document.querySelectorAll('.data-table tbody tr').forEach(row => {
+    row.addEventListener('click', () => show('issue-detail'));
+  });
+
+  // mini-issues click → issue detail
+  document.querySelectorAll('.mini-issue').forEach(el => {
+    el.addEventListener('click', () => show('issue-detail'));
+  });
+
+  // workflow card click → detail (read-only). only "Edit" button goes to builder.
+  document.querySelectorAll('.wf-card:not(.wf-empty)').forEach(el => {
+    el.addEventListener('click', () => show('workflow-detail'));
+  });
+  document.querySelectorAll('.wf-empty').forEach(el => {
+    el.addEventListener('click', () => show('builder'));
+  });
+
+  // any element with [data-page] inside a page (crumb, button etc) → navigate
+  document.querySelectorAll('.page [data-page]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(el.dataset.page);
+    });
+  });
+
+  // agent card click → agent detail
+  document.querySelectorAll('.agent-card:not(.agent-empty)').forEach(el => {
+    el.addEventListener('click', () => show('agent-detail'));
+  });
+  document.querySelectorAll('.agent-empty').forEach(el => {
+    el.addEventListener('click', () => show('agent-detail'));
+  });
+
+  // "+ New Issue" buttons → modal page
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    if (btn.textContent.trim().startsWith('+ New Issue')) {
+      btn.addEventListener('click', () => show('new-issue'));
+    }
+    if (btn.textContent.trim().startsWith('+ New Workflow')) {
+      btn.addEventListener('click', () => show('builder'));
+    }
+    if (btn.textContent.trim().startsWith('+ New Agent')) {
+      btn.addEventListener('click', () => show('agent-detail'));
+    }
+  });
+
+  // close buttons on modal/node panel
+  document.querySelectorAll('.np-close').forEach(btn => {
+    btn.addEventListener('click', () => show('issues'));
+  });
+
+  // new-issue modal: step navigation
+  function goStep(n) {
+    document.querySelectorAll('.modal-step').forEach(m => {
+      m.classList.toggle('modal-step-hidden', m.dataset.step !== String(n));
+    });
+  }
+  document.querySelectorAll('[data-go-step]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goStep(btn.dataset.goStep);
+      window.scrollTo({ top: 0 });
+    });
+  });
+  // when we navigate INTO new-issue page, always start at step 1
+  navItems.forEach(item => {
+    if (item.dataset.page === 'new-issue') {
+      item.addEventListener('click', () => goStep(1));
+    }
+  });
+
+  // template card selection on step 1
+  document.querySelectorAll('.tpl-rich').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.tpl-rich').forEach(c => {
+        c.classList.remove('on');
+        const chk = c.querySelector('.tpl-check');
+        if (chk) chk.remove();
+      });
+      card.classList.add('on');
+      const foot = card.querySelector('.tpl-foot');
+      if (foot && !foot.querySelector('.tpl-check')) {
+        const span = document.createElement('span');
+        span.className = 'tpl-check';
+        span.textContent = '✓ selected';
+        foot.appendChild(span);
+      }
+    });
+  });
+
+  // segmented control toggles (pure visual)
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') return;
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      e.target.classList.add('on');
+    });
+  });
+})();

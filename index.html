@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Paperclip — Agent Coordination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M9 6 C9 4 11 4 11 6 L11 22 C11 26 17 26 17 22 L17 8 C17 5 13 5 13 8 L13 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">Paperclip</div>
+        <div class="brand-sub">v0.4 — Agent Ops</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">Workspace</div>
+      <a class="nav-item" data-page="dashboard"><span class="nav-num">01</span> Dashboard</a>
+      <a class="nav-item active" data-page="issues"><span class="nav-num">02</span> Issues <span class="nav-badge">14</span></a>
+      <a class="nav-item" data-page="issue-detail"><span class="nav-num">03</span> Issue Detail</a>
+      <a class="nav-item" data-page="workflows"><span class="nav-num">04</span> Workflows</a>
+      <a class="nav-item" data-page="workflow-detail"><span class="nav-num">04a</span> Workflow Detail</a>
+      <a class="nav-item" data-page="builder"><span class="nav-num">05</span> Workflow Builder</a>
+      <a class="nav-item" data-page="agents"><span class="nav-num">06</span> Agents</a>
+      <a class="nav-item" data-page="agent-detail"><span class="nav-num">07</span> Agent Detail</a>
+
+      <div class="nav-section">Demo</div>
+      <a class="nav-item" data-page="new-issue"><span class="nav-num">+</span> New Issue Modal</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-meta">
+        <div class="meta-row"><span>Tokens this cycle</span><b>2.41M</b></div>
+        <div class="meta-row"><span>Budget remaining</span><b class="ok">68%</b></div>
+        <div class="meter"><div class="meter-fill" style="width:32%"></div></div>
+      </div>
+      <a class="nav-item small">⚙ Settings</a>
+      <div class="user-tag">
+        <div class="avatar avatar-sm" style="background:#1a1a17;color:#f5f1e8">M</div>
+        <div><div class="user-name">Mira Hadley</div><div class="user-role">Workspace Admin</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="main">
+
+    <!-- ========================================================== -->
+    <!-- DASHBOARD                                                   -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="dashboard">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ 01 — Overview</div>
+          <h1 class="page-title">Good morning, <em>Mira.</em></h1>
+          <div class="page-sub">Monday <span class="mono">/ 27 APR 2026 /</span> 09:14 — workspace <b>parasail</b>, 4 active workflows.</div>
+        </div>
+        <div class="head-actions">
+          <div class="seg">
+            <button>7d</button><button class="on">30d</button><button>90d</button><button>YTD</button>
+          </div>
+          <button class="btn btn-primary">+ New Issue</button>
+        </div>
+      </header>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">Active issues</div>
+          <div class="stat-num">14</div>
+          <div class="stat-trend up">▲ 3 since Friday</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Completed / wk</div>
+          <div class="stat-num">42</div>
+          <div class="stat-trend up">▲ 18% wk-over-wk</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Agents online</div>
+          <div class="stat-num">7<span class="stat-of">/ 9</span></div>
+          <div class="stat-trend">2 idle, 0 offline</div>
+        </div>
+        <div class="stat stat-accent">
+          <div class="stat-label">Budget burn</div>
+          <div class="stat-num">$3,240</div>
+          <div class="stat-trend">of $4,800 monthly cap</div>
+          <div class="stat-meter"><div style="width:67%"></div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Fig. 1</div>
+              <h3>Token consumption — last 30 days</h3>
+            </div>
+            <div class="panel-controls">
+              <div class="seg sm">
+                <button class="on">By agent</button><button>By workflow</button><button>By issue</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart">
+            <svg viewBox="0 0 720 240" preserveAspectRatio="none">
+              <!-- gridlines -->
+              <g stroke="rgba(26,26,23,0.08)" stroke-width="1">
+                <line x1="0" y1="40" x2="720" y2="40"/>
+                <line x1="0" y1="100" x2="720" y2="100"/>
+                <line x1="0" y1="160" x2="720" y2="160"/>
+                <line x1="0" y1="220" x2="720" y2="220"/>
+              </g>
+              <!-- area fills (stacked) -->
+              <path d="M0,220 L0,180 L40,160 L80,170 L120,140 L160,150 L200,120 L240,130 L280,90 L320,100 L360,75 L400,85 L440,70 L480,60 L520,80 L560,55 L600,65 L640,40 L680,50 L720,30 L720,220 Z" fill="#c23b22" opacity="0.85"/>
+              <path d="M0,220 L0,200 L40,185 L80,195 L120,175 L160,180 L200,160 L240,170 L280,140 L320,150 L360,130 L400,135 L440,120 L480,115 L520,130 L560,110 L600,120 L640,95 L680,105 L720,85 L720,220 Z" fill="#1a1a17" opacity="0.92"/>
+              <path d="M0,220 L0,212 L40,205 L80,210 L120,200 L160,205 L200,195 L240,200 L280,180 L320,185 L360,175 L400,180 L440,170 L480,165 L520,178 L560,160 L600,165 L640,148 L680,155 L720,140 L720,220 Z" fill="#b8932f" opacity="0.95"/>
+            </svg>
+            <div class="chart-x">
+              <span>Mar 28</span><span>Apr 04</span><span>Apr 11</span><span>Apr 18</span><span>Apr 25</span>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#1a1a17"></span> finance-agent <span class="legend-val">1.12M</span></div>
+            <div class="legend-item"><span class="dot" style="background:#c23b22"></span> code-reviewer <span class="legend-val">782K</span></div>
+            <div class="legend-item"><span class="dot" style="background:#b8932f"></span> qa-spotter <span class="legend-val">516K</span></div>
+            <div class="legend-item muted"><span class="dot" style="background:#7a7a73"></span> 4 others <span class="legend-val">— combined</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Fig. 2</div>
+              <h3>Live activity feed</h3>
+            </div>
+            <div class="panel-controls">
+              <select class="select-mini"><option>All actors</option></select>
+              <select class="select-mini"><option>All workflows</option></select>
+            </div>
+          </div>
+
+          <ul class="feed">
+            <li>
+              <div class="feed-time mono">09:11:42</div>
+              <div class="feed-actor"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div></div>
+              <div class="feed-body">
+                <b>finance-agent</b> approved <a class="link">RMB-042 — "Q1 client dinner"</a> at <em>Finance Review</em>
+                <div class="feed-meta">amount $312 — under auto-approve threshold</div>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:54:09</div>
+              <div class="feed-actor"><div class="avatar avatar-human">JR</div></div>
+              <div class="feed-body">
+                <b>James R.</b> rejected <a class="link">BUG-0117 — "401 on /me endpoint"</a> at <em>QA Review</em>
+                <div class="feed-meta">"Repro steps don't include Safari path. Send back."</div>
+              </div>
+            </li>
+            <li class="feed-now">
+              <div class="feed-time mono">08:40:00</div>
+              <div class="feed-actor"><div class="avatar" style="background:#c23b22;color:#f5f1e8">C</div></div>
+              <div class="feed-body">
+                <b>code-reviewer</b> submitted output on <a class="link">FEAT-093 — "Bulk export CSV"</a>
+                <div class="feed-meta">file <span class="mono">review_notes.md</span> · 4.1KB · 12 findings</div>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:22:31</div>
+              <div class="feed-actor"><div class="avatar avatar-human">MH</div></div>
+              <div class="feed-body">
+                <b>Mira H.</b> created <a class="link">RMB-043 — "Conference travel"</a> from <em>Reimbursement Approval</em>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:01:08</div>
+              <div class="feed-actor"><div class="avatar" style="background:#b8932f;color:#1a1a17">Q</div></div>
+              <div class="feed-body">
+                <b>qa-spotter</b> escalated <a class="link">RMB-040</a> — amount exceeds $500 ceiling, routing to CFO
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">07:48:54</div>
+              <div class="feed-actor"><div class="avatar avatar-human">DK</div></div>
+              <div class="feed-body">
+                <b>Dr. Kahn</b> updated workflow <a class="link">Reimbursement Approval v3</a> — added CFO branch over $500
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">07:30:11</div>
+              <div class="feed-actor"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div></div>
+              <div class="feed-body">
+                <b>finance-agent</b> processed payment for <a class="link">RMB-039</a> — confirmation <span class="mono">TX-7740812</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Fig. 3</div>
+            <h3>At a glance — issues currently in motion</h3>
+          </div>
+          <a class="link link-arrow">view all 14 →</a>
+        </div>
+        <div class="mini-issues">
+          <div class="mini-issue">
+            <div class="mi-head"><span class="mono dim">RMB-042</span><span class="badge badge-progress">in_progress</span></div>
+            <div class="mi-title">Q1 client dinner reimbursement</div>
+            <div class="mi-stage">→ Finance Review · waited 3m</div>
+          </div>
+          <div class="mini-issue">
+            <div class="mi-head"><span class="mono dim">FEAT-093</span><span class="badge badge-review">in_review</span></div>
+            <div class="mi-title">Bulk export to CSV</div>
+            <div class="mi-stage">→ Code Review · waited 22m</div>
+          </div>
+          <div class="mini-issue">
+            <div class="mi-head"><span class="mono dim">BUG-0117</span><span class="badge badge-blocked">revision</span></div>
+            <div class="mi-title">401 returned on /me endpoint</div>
+            <div class="mi-stage">↺ Returned to Engineer · 1h ago</div>
+          </div>
+          <div class="mini-issue">
+            <div class="mi-head"><span class="mono dim">RMB-043</span><span class="badge badge-progress">in_progress</span></div>
+            <div class="mi-title">SaaStr conference travel</div>
+            <div class="mi-stage">→ Prepare Claim · just started</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- ISSUES LIST                                                 -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="issues">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ 02 — Issues</div>
+          <h1 class="page-title">All <em>issues</em> in flight</h1>
+          <div class="page-sub">14 active · 209 completed · 3 failed <span class="mono dim">// updated 12s ago</span></div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary">+ New Issue</button>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="filters">
+          <div class="filter">
+            <label>Status</label>
+            <select><option>All statuses</option><option>In progress</option><option>In review</option><option>Completed</option></select>
+          </div>
+          <div class="filter">
+            <label>Workflow</label>
+            <select><option>All workflows</option><option>Reimbursement Approval</option><option>Bug Triage</option><option>Feature PR Review</option></select>
+          </div>
+          <div class="filter">
+            <label>Assignee</label>
+            <select><option>Anyone</option><option>finance-agent</option><option>code-reviewer</option></select>
+          </div>
+          <div class="filter">
+            <label>Created</label>
+            <select><option>Any time</option><option>Today</option><option>This week</option><option>This month</option></select>
+          </div>
+          <div class="filter search">
+            <input placeholder="🔍 Search by title or ID…" />
+          </div>
+        </div>
+        <div class="seg">
+          <button class="on">Flat</button><button>Grouped</button>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="w-id">ID</th>
+            <th>Title</th>
+            <th class="w-wf">Workflow</th>
+            <th class="w-stage">Stage</th>
+            <th class="w-asg">Assignee</th>
+            <th class="w-st">Status</th>
+            <th class="w-dt">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono">RMB-042</span></td>
+            <td><b>Q1 client dinner reimbursement</b><div class="row-sub">Amount $312 · receipt attached</div></td>
+            <td><span class="tag tag-cool">Reimbursement Approval</span></td>
+            <td>Finance Review</td>
+            <td><div class="asg"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div>finance-agent</div></td>
+            <td><span class="badge badge-review">in_review</span></td>
+            <td class="mono dim">27 Apr · 09:08</td>
+          </tr>
+          <tr class="row-active">
+            <td><span class="mono">FEAT-093</span></td>
+            <td><b>Bulk export to CSV</b><div class="row-sub">PR #2104 · 14 files changed</div></td>
+            <td><span class="tag tag-warm">Feature PR Review</span></td>
+            <td>Code Review</td>
+            <td><div class="asg"><div class="avatar" style="background:#c23b22;color:#f5f1e8">C</div>code-reviewer</div></td>
+            <td><span class="badge badge-review">in_review</span></td>
+            <td class="mono dim">26 Apr · 17:22</td>
+          </tr>
+          <tr>
+            <td><span class="mono">BUG-0117</span></td>
+            <td><b>401 returned on /me endpoint</b><div class="row-sub">Reported by 3 customers · severity P1</div></td>
+            <td><span class="tag tag-hot">Bug Triage</span></td>
+            <td>Reproduce</td>
+            <td><div class="asg"><div class="avatar avatar-human">JR</div>James R.</div></td>
+            <td><span class="badge badge-blocked">revision</span></td>
+            <td class="mono dim">26 Apr · 10:01</td>
+          </tr>
+          <tr>
+            <td><span class="mono">RMB-043</span></td>
+            <td><b>SaaStr conference travel</b><div class="row-sub">Amount $1,420 · flight + hotel</div></td>
+            <td><span class="tag tag-cool">Reimbursement Approval</span></td>
+            <td>Prepare Claim</td>
+            <td><div class="asg"><div class="avatar avatar-human">MH</div>Mira H.</div></td>
+            <td><span class="badge badge-progress">in_progress</span></td>
+            <td class="mono dim">27 Apr · 08:22</td>
+          </tr>
+          <tr>
+            <td><span class="mono">FEAT-094</span></td>
+            <td><b>Dark mode for billing pages</b><div class="row-sub">PR #2110 · 6 files changed</div></td>
+            <td><span class="tag tag-warm">Feature PR Review</span></td>
+            <td>QA Pass</td>
+            <td><div class="asg"><div class="avatar" style="background:#b8932f;color:#1a1a17">Q</div>qa-spotter</div></td>
+            <td><span class="badge badge-progress">in_progress</span></td>
+            <td class="mono dim">26 Apr · 14:40</td>
+          </tr>
+          <tr>
+            <td><span class="mono">BUG-0118</span></td>
+            <td><b>Sidebar collapse animation jitter on Safari</b><div class="row-sub">Reported by design QA</div></td>
+            <td><span class="tag tag-hot">Bug Triage</span></td>
+            <td>Patch</td>
+            <td><div class="asg"><div class="avatar avatar-human">EK</div>Eli K.</div></td>
+            <td><span class="badge badge-progress">in_progress</span></td>
+            <td class="mono dim">25 Apr · 16:11</td>
+          </tr>
+          <tr>
+            <td><span class="mono">RMB-040</span></td>
+            <td><b>Annual conference sponsorship</b><div class="row-sub">Amount $5,800 · escalated</div></td>
+            <td><span class="tag tag-cool">Reimbursement Approval</span></td>
+            <td>CFO Approval</td>
+            <td><div class="asg"><div class="avatar avatar-human">DK</div>Dr. Kahn</div></td>
+            <td><span class="badge badge-review">in_review</span></td>
+            <td class="mono dim">25 Apr · 11:08</td>
+          </tr>
+          <tr>
+            <td><span class="mono">FEAT-091</span></td>
+            <td><b>Org-level audit log export</b></td>
+            <td><span class="tag tag-warm">Feature PR Review</span></td>
+            <td>Code Review</td>
+            <td><div class="asg"><div class="avatar" style="background:#c23b22;color:#f5f1e8">C</div>code-reviewer</div></td>
+            <td><span class="badge badge-review">in_review</span></td>
+            <td class="mono dim">24 Apr · 13:50</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-foot">
+        <div class="dim">Showing 1–8 of 14 · 6 collapsed under "stale (&gt;7d)"</div>
+        <div class="seg sm"><button>‹</button><button class="on">1</button><button>2</button><button>›</button></div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- ISSUE DETAIL                                                -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="issue-detail">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow"><a class="crumb">Issues</a> / <a class="crumb">Reimbursement Approval</a></div>
+          <h1 class="page-title"><span class="mono mono-id">RMB-042</span> &nbsp; Q1 <em>client dinner</em> reimbursement</h1>
+          <div class="page-sub">
+            <span class="badge badge-review">in_review</span>
+            <span class="dim">opened by</span> <b>Mira Hadley</b>
+            <span class="dim">·</span> 27 Apr 2026, 09:08
+            <span class="dim">·</span> currently with <b>finance-agent</b>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost">⤴ Reassign</button>
+          <button class="btn btn-ghost">✎ Edit</button>
+          <button class="btn btn-danger">⊘ Cancel issue</button>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <!-- LEFT: workflow flowchart -->
+        <div class="panel detail-flow">
+          <div class="panel-head">
+            <div><div class="eyebrow">Workflow progress</div><h3>Reimbursement Approval <span class="dim mono">v3</span></h3></div>
+            <div class="legend-mini">
+              <span><span class="lm-dot done"></span>done</span>
+              <span><span class="lm-dot active"></span>active</span>
+              <span><span class="lm-dot pending"></span>pending</span>
+            </div>
+          </div>
+
+          <div class="canvas-readonly">
+            <svg viewBox="0 0 360 720" class="flow-svg">
+              <defs>
+                <marker id="arrow-done" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#4a7c59"/>
+                </marker>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#c23b22"/>
+                </marker>
+                <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#b3afa5"/>
+                </marker>
+              </defs>
+
+              <!-- edges -->
+              <path d="M180,60 L180,100" stroke="#4a7c59" stroke-width="2" marker-end="url(#arrow-done)"/>
+              <path d="M180,170 L180,210" stroke="#4a7c59" stroke-width="2" marker-end="url(#arrow-done)"/>
+              <path d="M180,290 L180,330" stroke="#4a7c59" stroke-width="2" marker-end="url(#arrow-active)"/>
+              <text x="190" y="312" class="edge-label edge-label-active">approved</text>
+
+              <path d="M180,410 L100,470" stroke="#c23b22" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-active)"/>
+              <text x="120" y="440" class="edge-label edge-label-active">approved (current)</text>
+
+              <path d="M180,410 L260,470" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-dim)"/>
+              <text x="225" y="440" class="edge-label dim">escalate</text>
+
+              <path d="M100,540 L100,580" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-dim)"/>
+              <path d="M260,540 L260,580" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-dim)"/>
+
+              <path d="M100,640 L100,665" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M260,640 L260,665" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <!-- start -->
+              <circle cx="180" cy="40" r="20" fill="#4a7c59" stroke="#1a1a17" stroke-width="1.5"/>
+              <text x="180" y="44" text-anchor="middle" class="node-text-light">start</text>
+
+              <!-- prepare claim (execute, done) -->
+              <g transform="translate(110, 100)">
+                <rect width="140" height="70" fill="#f5f1e8" stroke="#4a7c59" stroke-width="2"/>
+                <rect x="0" y="0" width="140" height="4" fill="#4a7c59"/>
+                <text x="10" y="22" class="node-tiny">EXECUTE · done ✓</text>
+                <text x="10" y="42" class="node-title">Prepare Claim</text>
+                <text x="10" y="58" class="node-meta">Mira Hadley · file</text>
+              </g>
+
+              <!-- manager review (checkpoint, done) -->
+              <g transform="translate(180,250)">
+                <polygon points="0,-40 100,0 0,40 -100,0" fill="#f5f1e8" stroke="#4a7c59" stroke-width="2"/>
+                <text x="0" y="-12" text-anchor="middle" class="node-tiny">CHECKPOINT · done ✓</text>
+                <text x="0" y="6" text-anchor="middle" class="node-title">Manager Review</text>
+                <text x="0" y="22" text-anchor="middle" class="node-meta">approved by D. Kahn</text>
+              </g>
+
+              <!-- finance review (checkpoint, ACTIVE) -->
+              <g transform="translate(180,370)" class="node-active">
+                <polygon points="0,-40 100,0 0,40 -100,0" fill="#fff" stroke="#c23b22" stroke-width="2.5"/>
+                <text x="0" y="-12" text-anchor="middle" class="node-tiny" fill="#c23b22">CHECKPOINT · active</text>
+                <text x="0" y="6" text-anchor="middle" class="node-title">Finance Review</text>
+                <text x="0" y="22" text-anchor="middle" class="node-meta">finance-agent</text>
+              </g>
+
+              <!-- process payment (execute, pending) -->
+              <g transform="translate(30, 470)">
+                <rect width="140" height="70" fill="#f5f1e8" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="0" y="0" width="140" height="4" fill="#b3afa5"/>
+                <text x="10" y="22" class="node-tiny dim">EXECUTE · pending</text>
+                <text x="10" y="42" class="node-title dim">Process Payment</text>
+                <text x="10" y="58" class="node-meta dim">finance-agent · text</text>
+              </g>
+
+              <!-- cfo approval (checkpoint, pending) -->
+              <g transform="translate(260,510)">
+                <polygon points="0,-40 100,0 0,40 -100,0" fill="#f5f1e8" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="0" y="-12" text-anchor="middle" class="node-tiny dim">CHECKPOINT · pending</text>
+                <text x="0" y="6" text-anchor="middle" class="node-title dim">CFO Approval</text>
+                <text x="0" y="22" text-anchor="middle" class="node-meta dim">Dr. Kahn</text>
+              </g>
+
+              <!-- end_done -->
+              <g transform="translate(100, 665)">
+                <rect width="0" height="0"/>
+                <circle cx="0" cy="0" r="22" fill="#fff" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="0" y="4" text-anchor="middle" class="node-text dim">end ✓</text>
+              </g>
+
+              <!-- end_rejected -->
+              <g transform="translate(260, 665)">
+                <circle cx="0" cy="0" r="22" fill="#fff" stroke="#b3afa5" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="0" y="4" text-anchor="middle" class="node-text dim">end ✗</text>
+              </g>
+            </svg>
+          </div>
+          <div class="canvas-foot">
+            <span class="mono dim">5 nodes · 1 active · 2 done</span>
+            <a class="link link-arrow">open in builder →</a>
+          </div>
+        </div>
+
+        <!-- CENTER: issue detail -->
+        <div class="detail-center">
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Description</div></div>
+            </div>
+            <p class="prose">Dinner with three prospective clients from <b>Hadron Capital</b> at <em>Bocca della Verità</em> on April 18 to discuss the Series B raise. Receipt attached. Recommended by founder.</p>
+            <div class="kv-grid">
+              <div class="kv"><div class="k">amount</div><div class="v mono">$312.40</div></div>
+              <div class="kv"><div class="k">receipt</div><div class="v">📎 <a class="link">bocca-2026-04-18.pdf</a> · 287 KB</div></div>
+              <div class="kv"><div class="k">description</div><div class="v">Q1 client dinner — Hadron meeting</div></div>
+              <div class="kv"><div class="k">expense category</div><div class="v">Sales · Client Entertainment</div></div>
+            </div>
+          </div>
+
+          <div class="panel panel-active">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow accent">▸ Active stage · awaiting your action</div>
+                <h3>Finance Review</h3>
+              </div>
+              <div class="dim mono">waiting 3m 14s</div>
+            </div>
+
+            <div class="reviewer-line">
+              <div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div>
+              <div>
+                <div><b>finance-agent</b> · Claude Sonnet 4.6</div>
+                <div class="dim small">Verify expense against company policy and budget codes. Flag anomalies.</div>
+              </div>
+            </div>
+
+            <div class="criteria">
+              <div class="crit">
+                <div class="crit-head">
+                  <span class="crit-tag">FREE-TEXT</span>
+                  <span>Verify expense against company policy and budget codes. Flag anomalies.</span>
+                </div>
+                <textarea class="crit-input" rows="3" placeholder="Reviewer notes…">Receipt is legible. Amount within Q1 client entertainment policy. No anomalies.</textarea>
+              </div>
+              <div class="crit">
+                <div class="crit-head">
+                  <span class="crit-tag crit-hard">HARD</span>
+                  <span class="mono">input.amount &lt;= 500</span>
+                </div>
+                <div class="crit-result ok">✓ evaluated true — amount = 312.40, threshold = 500</div>
+              </div>
+            </div>
+
+            <div class="comment-box">
+              <label class="dim small">Required comment before deciding</label>
+              <textarea rows="2" placeholder="Add a comment…">Auto-approving — clean receipt, under threshold, valid category.</textarea>
+            </div>
+
+            <div class="branch-buttons">
+              <button class="btn btn-success">✓ Approve & Process &nbsp;<span class="branch-arrow">→ Process Payment</span></button>
+              <button class="btn btn-warning">⚠ Escalate to CFO &nbsp;<span class="branch-arrow">→ CFO Approval</span></button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Output from previous stage · Manager Review</div></div>
+              <span class="mono dim">submitted 09:09:14</span>
+            </div>
+            <div class="prev-output">
+              <div class="po-head">
+                <span class="po-icon">📄</span>
+                <div>
+                  <b>reimbursement-form-RMB-042.pdf</b>
+                  <div class="dim small">Completed reimbursement form PDF · 412 KB · approved by Dr. Kahn</div>
+                </div>
+                <a class="link">download</a>
+              </div>
+              <div class="po-checklist">
+                <div class="ck on">✓ Receipt is attached and legible</div>
+                <div class="ck on">✓ Amount matches receipt</div>
+                <div class="ck on">✓ Expense category is valid</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: timeline -->
+        <div class="panel detail-timeline">
+          <div class="panel-head">
+            <div><div class="eyebrow">Activity</div><h3>Timeline</h3></div>
+          </div>
+          <ul class="timeline">
+            <li class="tl-active">
+              <div class="tl-dot accent"></div>
+              <div class="tl-time mono">09:11</div>
+              <div class="tl-body">
+                <b>finance-agent</b> began Finance Review
+                <div class="dim small">model Claude Sonnet 4.6 · cost so far $0.04</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div class="tl-time mono">09:09</div>
+              <div class="tl-body">
+                <b>Dr. Kahn</b> approved Manager Review → <em>Finance Review</em>
+                <div class="quote">"Receipt + amount line up. Approved."</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div class="tl-time mono">09:08</div>
+              <div class="tl-body">
+                <b>Mira Hadley</b> submitted output for Prepare Claim
+                <div class="dim small">📎 reimbursement-form-RMB-042.pdf</div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot"></div>
+              <div class="tl-time mono">09:08</div>
+              <div class="tl-body">
+                <b>Mira Hadley</b> began Prepare Claim
+              </div>
+            </li>
+            <li>
+              <div class="tl-dot start"></div>
+              <div class="tl-time mono">09:08</div>
+              <div class="tl-body">
+                Issue created from <em>Reimbursement Approval v3</em>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- WORKFLOW TEMPLATE LIST                                      -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="workflows">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ 04 — Workflow Templates</div>
+          <h1 class="page-title">Workflows — your <em>company's</em> playbooks</h1>
+          <div class="page-sub">4 templates · authored as YAML, rendered as canvas. Reusable across all issues.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary">+ New Workflow</button>
+        </div>
+      </header>
+
+      <div class="wf-grid">
+        <div class="wf-card wf-card-feature">
+          <div class="wf-tag">Most used</div>
+          <h3>Reimbursement Approval <span class="dim mono small">v3</span></h3>
+          <p class="wf-desc">End-to-end reimbursement request, manager + finance review, CFO escalation over $500, payment processing.</p>
+          <div class="stage-strip">
+            <span class="pip pip-start" title="start">●</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">Prepare Claim</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ Manager</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ Finance</span>
+            <span class="pip-line pip-line-branch"></span>
+            <span class="pip pip-execute">Process</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-end" title="end">●</span>
+          </div>
+          <div class="wf-stats">
+            <div><b>5</b> stages</div>
+            <div><b>3</b> active</div>
+            <div><b>207</b> total runs</div>
+            <div class="dim">last edited 2d ago</div>
+          </div>
+        </div>
+
+        <div class="wf-card">
+          <h3>Bug Triage <span class="dim mono small">v2</span></h3>
+          <p class="wf-desc">Reproduce → Patch → QA → Deploy. Automated reproducer agent + human reviewer at QA gate.</p>
+          <div class="stage-strip">
+            <span class="pip pip-start">●</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">Reproduce</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ QA Gate</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">Deploy</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-end">●</span>
+          </div>
+          <div class="wf-stats">
+            <div><b>4</b> stages</div>
+            <div><b>2</b> active</div>
+            <div><b>118</b> total runs</div>
+            <div class="dim">last edited 6h ago</div>
+          </div>
+        </div>
+
+        <div class="wf-card">
+          <h3>Feature PR Review <span class="dim mono small">v5</span></h3>
+          <p class="wf-desc">Author drafts spec → code-reviewer agent → QA agent → human merge approval. Hard test gates.</p>
+          <div class="stage-strip">
+            <span class="pip pip-start">●</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">Spec</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ Code</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">QA</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ Merge</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-end">●</span>
+          </div>
+          <div class="wf-stats">
+            <div><b>5</b> stages</div>
+            <div><b>3</b> active</div>
+            <div><b>304</b> total runs</div>
+            <div class="dim">last edited 4d ago</div>
+          </div>
+        </div>
+
+        <div class="wf-card">
+          <h3>Vendor Onboarding <span class="dim mono small">v1</span></h3>
+          <p class="wf-desc">Procurement form → legal review → vendor master setup. Two-step approval process.</p>
+          <div class="stage-strip">
+            <span class="pip pip-start">●</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-execute">Procurement</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-checkpoint">◆ Legal</span>
+            <span class="pip-line"></span>
+            <span class="pip pip-end">●</span>
+          </div>
+          <div class="wf-stats">
+            <div><b>3</b> stages</div>
+            <div><b>0</b> active</div>
+            <div><b>23</b> total runs</div>
+            <div class="dim">last edited 3w ago</div>
+          </div>
+        </div>
+
+        <div class="wf-card wf-empty">
+          <div class="wf-plus">+</div>
+          <h3>Create new workflow</h3>
+          <p class="wf-desc">Describe it to the AI, or start from a blank canvas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- WORKFLOW DETAIL (read-only)                                 -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="workflow-detail">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow"><a class="crumb" data-page="workflows">Workflows</a> / <span class="dim">Reimbursement Approval</span></div>
+          <h1 class="page-title">Reimbursement <em>Approval</em> <span class="dim mono small wd-version">v3</span></h1>
+          <div class="page-sub">
+            <span class="badge badge-done">published</span>
+            <span class="dim">edited by</span> <b>Dr. Kahn</b>
+            <span class="dim">·</span> 25 Apr 2026
+            <span class="dim">·</span> 207 issues run · avg cycle time <b>4h 12m</b>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost">⎘ Duplicate</button>
+          <button class="btn btn-ghost">⎙ Export YAML</button>
+          <button class="btn btn-danger">⏸ Disable</button>
+          <button class="btn btn-primary" data-page="builder">✎ Edit in Builder</button>
+        </div>
+      </header>
+
+      <div class="wd-stat-row">
+        <div class="wd-stat"><div class="wd-label">Stages</div><div class="wd-num">5</div></div>
+        <div class="wd-stat"><div class="wd-label">Active issues</div><div class="wd-num">3</div></div>
+        <div class="wd-stat"><div class="wd-label">Completed</div><div class="wd-num">204</div></div>
+        <div class="wd-stat"><div class="wd-label">Failed</div><div class="wd-num">0</div></div>
+        <div class="wd-stat"><div class="wd-label">Auto-approve rate</div><div class="wd-num">71<span class="wd-pct">%</span></div></div>
+        <div class="wd-stat"><div class="wd-label">Avg cost / run</div><div class="wd-num">$<span class="wd-num-num">0.31</span></div></div>
+      </div>
+
+      <div class="wd-grid">
+        <!-- left column: description, inputs, full canvas -->
+        <div class="wd-main">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Summary</div></div>
+            </div>
+            <p class="prose">End-to-end reimbursement request and approval flow. Employee prepares the claim with receipt, direct manager checks the form, finance auto-approves up to <b>$500</b>, and anything higher escalates to the <em>CFO</em>. On approval the finance agent processes payment via the bank API and notifies the employee.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Inputs · 3 fields</div></div>
+              <span class="dim mono small">required when creating an issue</span>
+            </div>
+            <table class="inputs-table">
+              <thead>
+                <tr><th>Name</th><th>Type</th><th>Label</th><th>Required</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mono">amount</span></td>
+                  <td><span class="type-pill type-num">number</span></td>
+                  <td>Reimbursement Amount (USD)</td>
+                  <td><span class="ok-tick">✓</span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">receipt</span></td>
+                  <td><span class="type-pill type-file">file</span></td>
+                  <td>Receipt</td>
+                  <td><span class="ok-tick">✓</span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">description</span></td>
+                  <td><span class="type-pill type-text">text</span></td>
+                  <td>Expense Description</td>
+                  <td><span class="dim">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Flow · read-only canvas</div><h3>Workflow graph</h3></div>
+              <a class="link link-arrow" data-page="builder">edit in builder →</a>
+            </div>
+            <div class="canvas-readonly wd-canvas">
+              <svg viewBox="0 0 1000 580" class="flow-svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <pattern id="dots-wd" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="0.8" fill="#1a1a17" opacity="0.18"/>
+                  </pattern>
+                  <marker id="arr-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#1a1a17"/>
+                  </marker>
+                  <marker id="arr-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7a7567"/>
+                  </marker>
+                </defs>
+                <rect width="1000" height="580" fill="url(#dots-wd)"/>
+
+                <!-- ============== EDGES (drawn first, nodes overlay) ============== -->
+                <!-- start → prepare -->
+                <path d="M250,50 L250,80" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- prepare → manager top -->
+                <path d="M250,150 L250,190" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- manager right (approved) → finance left -->
+                <path d="M350,240 L420,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- manager left (rejected) → loops to prepare left -->
+                <path d="M150,240 C80,240 80,115 160,115" fill="none" stroke="#7a7567" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dim)"/>
+                <!-- finance right (approved) → process left -->
+                <path d="M620,240 L700,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- finance bottom (escalate) → cfo top -->
+                <path d="M520,290 L520,370" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- cfo right (approved) → process bottom -->
+                <path d="M620,420 L745,420 L745,275" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+                <!-- cfo left (rejected) → end_failure -->
+                <path d="M420,420 L302,420" fill="none" stroke="#7a7567" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dim)"/>
+                <!-- process → end_done -->
+                <path d="M870,240 L918,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+
+                <!-- ============== EDGE LABELS ============== -->
+                <text x="385" y="232" text-anchor="middle" class="edge-label">approved</text>
+                <text x="115" y="178" text-anchor="middle" class="edge-label dim">rejected</text>
+                <text x="660" y="232" text-anchor="middle" class="edge-label">approved</text>
+                <text x="528" y="335" class="edge-label">escalate &gt;$500</text>
+                <text x="680" y="412" text-anchor="middle" class="edge-label">approved</text>
+                <text x="361" y="412" text-anchor="middle" class="edge-label dim">rejected</text>
+                <text x="894" y="232" text-anchor="middle" class="edge-label">→ done</text>
+
+                <!-- ============== NODES ============== -->
+                <!-- start -->
+                <g class="cn">
+                  <circle cx="250" cy="30" r="20" fill="#4a7c59" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="250" y="34" text-anchor="middle" class="node-text-light">start</text>
+                </g>
+                <!-- prepare_claim -->
+                <g class="cn" transform="translate(160,80)">
+                  <rect width="180" height="70" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                  <rect width="180" height="4" fill="#1a1a17"/>
+                  <text x="14" y="22" class="node-tiny">EXECUTE</text>
+                  <text x="14" y="42" class="node-title">Prepare Claim</text>
+                  <text x="14" y="58" class="node-meta">human · Employee → file</text>
+                </g>
+                <!-- manager_review (diamond) -->
+                <g class="cn">
+                  <polygon points="250,190 350,240 250,290 150,240" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="250" y="220" text-anchor="middle" class="node-tiny">CHECKPOINT</text>
+                  <text x="250" y="244" text-anchor="middle" class="node-title">Manager Review</text>
+                  <text x="250" y="262" text-anchor="middle" class="node-meta">human · Direct Manager</text>
+                </g>
+                <!-- finance_check (diamond) -->
+                <g class="cn">
+                  <polygon points="520,190 620,240 520,290 420,240" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="520" y="220" text-anchor="middle" class="node-tiny">CHECKPOINT</text>
+                  <text x="520" y="244" text-anchor="middle" class="node-title">Finance Review</text>
+                  <text x="520" y="262" text-anchor="middle" class="node-meta">agent · finance-agent</text>
+                </g>
+                <!-- cfo_approval (diamond) -->
+                <g class="cn">
+                  <polygon points="520,370 620,420 520,470 420,420" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="520" y="400" text-anchor="middle" class="node-tiny">CHECKPOINT</text>
+                  <text x="520" y="424" text-anchor="middle" class="node-title">CFO Approval</text>
+                  <text x="520" y="442" text-anchor="middle" class="node-meta">human · CFO</text>
+                </g>
+                <!-- process_payment -->
+                <g class="cn" transform="translate(700,205)">
+                  <rect width="170" height="70" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                  <rect width="170" height="4" fill="#1a1a17"/>
+                  <text x="14" y="22" class="node-tiny">EXECUTE</text>
+                  <text x="14" y="42" class="node-title">Process Payment</text>
+                  <text x="14" y="58" class="node-meta">agent · finance-agent</text>
+                </g>
+                <!-- end_done -->
+                <g class="cn">
+                  <circle cx="940" cy="240" r="22" fill="#4a7c59" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="940" y="244" text-anchor="middle" class="node-text-light">end ✓</text>
+                </g>
+                <!-- end_failure -->
+                <g class="cn">
+                  <circle cx="280" cy="420" r="22" fill="#c23b22" stroke="#1a1a17" stroke-width="1.5"/>
+                  <text x="280" y="424" text-anchor="middle" class="node-text-light">end ✗</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Stages · 5 nodes</div></div>
+            </div>
+            <table class="stages-table">
+              <thead>
+                <tr><th>#</th><th>Node</th><th>Type</th><th>Owner</th><th>Output / Criteria</th><th>Branches</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono dim">1</td>
+                  <td><b>Prepare Claim</b><div class="row-sub mono">id: prepare_claim</div></td>
+                  <td><span class="type-pill type-execute">execute</span></td>
+                  <td><div class="asg"><div class="avatar avatar-human">EM</div>Employee</div></td>
+                  <td><span class="dim small">→ file:</span> Completed reimbursement form PDF</td>
+                  <td class="dim mono small">→ manager_review</td>
+                </tr>
+                <tr>
+                  <td class="mono dim">2</td>
+                  <td><b>Manager Review</b><div class="row-sub mono">id: manager_review</div></td>
+                  <td><span class="type-pill type-checkpoint">checkpoint</span></td>
+                  <td><div class="asg"><div class="avatar avatar-human">DM</div>Direct Manager</div></td>
+                  <td>
+                    <span class="crit-tag">CHECKLIST</span> 3 items<br/>
+                    <span class="crit-tag crit-hard" style="margin-top:4px">HARD</span> <span class="mono small">input.amount &gt; 0</span>
+                  </td>
+                  <td>
+                    <span class="branch-pill" style="background:var(--sage);color:var(--paper)">approved</span> → finance_check<br/>
+                    <span class="branch-pill" style="background:var(--accent);color:var(--paper);margin-top:4px">rejected</span> ↩ prepare_claim
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono dim">3</td>
+                  <td><b>Finance Review</b><div class="row-sub mono">id: finance_check</div></td>
+                  <td><span class="type-pill type-checkpoint">checkpoint</span></td>
+                  <td><div class="asg"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div>finance-agent</div></td>
+                  <td>
+                    <span class="crit-tag">FREE-TEXT</span> Verify against policy<br/>
+                    <span class="crit-tag crit-hard" style="margin-top:4px">HARD</span> <span class="mono small">amount ≤ 500</span>
+                  </td>
+                  <td>
+                    <span class="branch-pill" style="background:var(--sage);color:var(--paper)">approved</span> → process_payment<br/>
+                    <span class="branch-pill" style="background:var(--gold);color:var(--ink);margin-top:4px">escalate</span> → cfo_approval
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono dim">4</td>
+                  <td><b>CFO Approval</b><div class="row-sub mono">id: cfo_approval</div></td>
+                  <td><span class="type-pill type-checkpoint">checkpoint</span></td>
+                  <td><div class="asg"><div class="avatar avatar-human">CF</div>CFO</div></td>
+                  <td><span class="crit-tag">FREE-TEXT</span> Final sign-off &gt;$500</td>
+                  <td>
+                    <span class="branch-pill" style="background:var(--sage);color:var(--paper)">approved</span> → process_payment<br/>
+                    <span class="branch-pill" style="background:var(--accent);color:var(--paper);margin-top:4px">rejected</span> → end_rejected
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono dim">5</td>
+                  <td><b>Process Payment</b><div class="row-sub mono">id: process_payment</div></td>
+                  <td><span class="type-pill type-execute">execute</span></td>
+                  <td><div class="asg"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div>finance-agent</div></td>
+                  <td><span class="dim small">→ text:</span> Payment confirmation number</td>
+                  <td class="dim mono small">→ end_done</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- right column: sidebar with active issues, version history, yaml -->
+        <aside class="wd-side">
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">Active issues · 3</div></div></div>
+            <ul class="assignment-list">
+              <li>
+                <span class="mono dim">RMB-042</span>
+                <span>Q1 client dinner</span>
+                <span class="badge badge-review">review</span>
+              </li>
+              <li>
+                <span class="mono dim">RMB-043</span>
+                <span>SaaStr conference travel</span>
+                <span class="badge badge-progress">prep</span>
+              </li>
+              <li>
+                <span class="mono dim">RMB-040</span>
+                <span>Sponsorship</span>
+                <span class="badge badge-review">CFO</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">Version history</div></div></div>
+            <ul class="version-list">
+              <li class="ver-current">
+                <div class="ver-head"><b>v3</b> <span class="badge badge-done">current</span></div>
+                <div class="dim small">25 Apr · Dr. Kahn — added CFO escalation branch over $500</div>
+              </li>
+              <li>
+                <div class="ver-head"><b>v2</b></div>
+                <div class="dim small">18 Mar · Mira H. — added receipt presence hard gate</div>
+              </li>
+              <li>
+                <div class="ver-head"><b>v1</b></div>
+                <div class="dim small">12 Jan · Mira H. — initial version</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">YAML preview</div></div><a class="link-mini">view full</a></div>
+            <pre class="yaml yaml-light"><span class="y-key">workflow:</span>
+  <span class="y-key">name:</span> <span class="y-str">"Reimbursement Approval"</span>
+  <span class="y-key">version:</span> <span class="y-num">3</span>
+  <span class="y-key">inputs:</span>
+    - amount: <span class="y-key">number</span>
+    - receipt: <span class="y-key">file</span>
+    - description: <span class="y-key">text</span>
+  <span class="y-key">nodes:</span>
+    - prepare_claim
+    - manager_review
+    - finance_check
+    - cfo_approval
+    - process_payment</pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- WORKFLOW BUILDER                                            -->
+    <!-- ========================================================== -->
+    <section class="page page-builder" data-page="builder">
+      <header class="builder-bar">
+        <div class="bb-left">
+          <a class="crumb"><span>← Workflows</span></a>
+          <div class="bb-title">
+            <input class="title-input" value="Reimbursement Approval"/>
+            <span class="dim mono small">v3 · draft</span>
+          </div>
+        </div>
+        <div class="bb-right">
+          <span class="dim small">last saved 11s ago · auto</span>
+          <button class="btn btn-ghost">Test with AI ⚗</button>
+          <button class="btn btn-primary">Save</button>
+        </div>
+      </header>
+
+      <div class="builder-grid">
+        <!-- left: AI chat -->
+        <div class="builder-chat">
+          <div class="chat-head">
+            <div class="eyebrow">Co-pilot</div>
+            <h3>Describe the workflow</h3>
+          </div>
+          <div class="chat-body">
+            <div class="msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble">
+                Build a reimbursement workflow. Employee submits → manager approves → finance reviews. If amount exceeds $500, route to CFO before payment.
+              </div>
+            </div>
+            <div class="msg msg-ai">
+              <div class="msg-actor msg-actor-ai">P</div>
+              <div class="msg-bubble">
+                Drafted a 5-stage workflow. The CFO branch fires when <span class="mono">input.amount &gt; 500</span>. Finance review uses <b>finance-agent</b> as default. Want me to also add a hard gate for receipt presence?
+                <div class="msg-actions">
+                  <button class="btn-mini">Yes, add it</button>
+                  <button class="btn-mini">Show YAML diff</button>
+                </div>
+              </div>
+            </div>
+            <div class="msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble">
+                Yes, add a hard criterion that the receipt file must be present, and add a checklist on manager review for legibility + category.
+              </div>
+            </div>
+            <div class="msg msg-ai">
+              <div class="msg-actor msg-actor-ai">P</div>
+              <div class="msg-bubble">
+                Done. Added 3-item checklist on Manager Review and a hard gate <span class="mono">input.receipt != null</span> at the start.
+                <div class="diff-card">
+                  <div class="diff-add">+ criteria.checklist[3]</div>
+                  <div class="diff-add">+ criteria.hard.expression</div>
+                  <div class="diff-mod">~ manager_review.label</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input">
+            <textarea placeholder="Describe a change… e.g. 'add a notification step at the end'"></textarea>
+            <button class="btn btn-primary btn-sm">Send ↵</button>
+          </div>
+
+          <div class="yaml-toggle">
+            <div class="yaml-head">
+              <span>Raw YAML</span>
+              <span class="dim mono small">workflow.yml · 38 lines</span>
+              <button class="link-mini">collapse ▾</button>
+            </div>
+            <pre class="yaml"><span class="y-key">workflow:</span>
+  <span class="y-key">name:</span> <span class="y-str">"Reimbursement Approval"</span>
+  <span class="y-key">version:</span> <span class="y-num">3</span>
+  <span class="y-key">inputs:</span>
+    - <span class="y-key">name:</span> amount
+      <span class="y-key">type:</span> number
+      <span class="y-key">required:</span> <span class="y-bool">true</span>
+    - <span class="y-key">name:</span> receipt
+      <span class="y-key">type:</span> file
+      <span class="y-key">required:</span> <span class="y-bool">true</span>
+  <span class="y-key">nodes:</span>
+    - <span class="y-key">id:</span> manager_review
+      <span class="y-key">type:</span> checkpoint
+      <span class="y-key">reviewer:</span>
+        <span class="y-key">type:</span> human
+      <span class="y-key">criteria:</span>
+        - <span class="y-key">type:</span> checklist
+          <span class="y-key">items:</span>
+            - <span class="y-str">"Receipt is attached and legible"</span>
+            - <span class="y-str">"Amount matches receipt"</span>
+            - <span class="y-str">"Expense category is valid"</span>
+        - <span class="y-key">type:</span> hard
+          <span class="y-key">expression:</span> <span class="y-str">"input.amount &gt; 0"</span>
+      <span class="y-key">branches:</span>
+        - <span class="y-key">id:</span> approved
+          <span class="y-key">next:</span> finance_check
+        - <span class="y-key">id:</span> rejected
+          <span class="y-key">next:</span> prepare_claim</pre>
+          </div>
+        </div>
+
+        <!-- right: canvas -->
+        <div class="builder-canvas">
+          <div class="canvas-toolbar">
+            <div class="ct-group">
+              <button class="ct-btn">＋</button>
+              <button class="ct-btn">－</button>
+              <button class="ct-btn">⤢ Fit</button>
+            </div>
+            <div class="ct-group">
+              <button class="ct-btn">⌗ YAML</button>
+              <button class="ct-btn">↻</button>
+            </div>
+            <div class="ct-coords mono small dim">100% · canvas 1.4k×900</div>
+          </div>
+
+          <div class="canvas">
+            <svg class="canvas-svg" viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <circle cx="10" cy="10" r="0.8" fill="#1a1a17" opacity="0.18"/>
+                </pattern>
+                <marker id="arr-c-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#1a1a17"/>
+                </marker>
+                <marker id="arr-c-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#7a7567"/>
+                </marker>
+              </defs>
+              <rect width="1000" height="580" fill="url(#dots)"/>
+
+              <!-- ============== EDGES ============== -->
+              <path d="M250,50 L250,80" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M250,150 L250,190" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M350,240 L420,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M150,240 C80,240 80,115 160,115" fill="none" stroke="#7a7567" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-c-dim)"/>
+              <path d="M620,240 L700,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M520,290 L520,370" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M620,420 L745,420 L745,275" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+              <path d="M420,420 L302,420" fill="none" stroke="#7a7567" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-c-dim)"/>
+              <path d="M870,240 L918,240" fill="none" stroke="#1a1a17" stroke-width="1.5" marker-end="url(#arr-c-ink)"/>
+
+              <!-- labels -->
+              <text x="385" y="232" text-anchor="middle" class="edge-label">approved</text>
+              <text x="115" y="178" text-anchor="middle" class="edge-label dim">rejected</text>
+              <text x="660" y="232" text-anchor="middle" class="edge-label">approved</text>
+              <text x="528" y="335" class="edge-label">escalate &gt;$500</text>
+              <text x="680" y="412" text-anchor="middle" class="edge-label">approved</text>
+              <text x="361" y="412" text-anchor="middle" class="edge-label dim">rejected</text>
+              <text x="894" y="232" text-anchor="middle" class="edge-label">→ done</text>
+
+              <!-- ============== NODES ============== -->
+              <g class="cn">
+                <circle cx="250" cy="30" r="20" fill="#4a7c59" stroke="#1a1a17" stroke-width="1.5"/>
+                <text x="250" y="34" text-anchor="middle" class="node-text-light">start</text>
+              </g>
+
+              <g class="cn" transform="translate(160,80)">
+                <rect width="180" height="70" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                <rect width="180" height="4" fill="#1a1a17"/>
+                <text x="14" y="22" class="node-tiny">EXECUTE</text>
+                <text x="14" y="42" class="node-title">Prepare Claim</text>
+                <text x="14" y="58" class="node-meta">human · Employee → file</text>
+              </g>
+
+              <!-- manager review (selected) -->
+              <g class="cn cn-selected">
+                <polygon points="250,190 350,240 250,290 150,240" fill="#fbf6e8" stroke="#c23b22" stroke-width="2.5"/>
+                <text x="250" y="220" text-anchor="middle" class="node-tiny" fill="#c23b22">CHECKPOINT · selected</text>
+                <text x="250" y="244" text-anchor="middle" class="node-title">Manager Review</text>
+                <text x="250" y="262" text-anchor="middle" class="node-meta">2 criteria · 2 branches</text>
+              </g>
+
+              <g class="cn">
+                <polygon points="520,190 620,240 520,290 420,240" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                <text x="520" y="220" text-anchor="middle" class="node-tiny">CHECKPOINT</text>
+                <text x="520" y="244" text-anchor="middle" class="node-title">Finance Review</text>
+                <text x="520" y="262" text-anchor="middle" class="node-meta">agent · finance-agent</text>
+              </g>
+
+              <g class="cn">
+                <polygon points="520,370 620,420 520,470 420,420" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                <text x="520" y="400" text-anchor="middle" class="node-tiny">CHECKPOINT</text>
+                <text x="520" y="424" text-anchor="middle" class="node-title">CFO Approval</text>
+                <text x="520" y="442" text-anchor="middle" class="node-meta">human · CFO</text>
+              </g>
+
+              <g class="cn" transform="translate(700,205)">
+                <rect width="170" height="70" fill="#f4efe2" stroke="#1a1a17" stroke-width="1.5"/>
+                <rect width="170" height="4" fill="#1a1a17"/>
+                <text x="14" y="22" class="node-tiny">EXECUTE</text>
+                <text x="14" y="42" class="node-title">Process Payment</text>
+                <text x="14" y="58" class="node-meta">agent · finance-agent</text>
+              </g>
+
+              <g class="cn">
+                <circle cx="940" cy="240" r="22" fill="#4a7c59" stroke="#1a1a17" stroke-width="1.5"/>
+                <text x="940" y="244" text-anchor="middle" class="node-text-light">end ✓</text>
+              </g>
+              <g class="cn">
+                <circle cx="280" cy="420" r="22" fill="#c23b22" stroke="#1a1a17" stroke-width="1.5"/>
+                <text x="280" y="424" text-anchor="middle" class="node-text-light">end ✗</text>
+              </g>
+            </svg>
+
+            <!-- floating "+" insertion handle near approved edge (manager → finance) -->
+            <div class="edge-plus" style="left:38%;top:41%">+</div>
+          </div>
+
+          <!-- node detail panel slides over the right side -->
+          <aside class="node-panel">
+            <div class="np-head">
+              <div>
+                <div class="eyebrow accent">Selected node</div>
+                <h3>Manager Review</h3>
+                <div class="dim mono small">id: manager_review · type: checkpoint</div>
+              </div>
+              <button class="np-close">×</button>
+            </div>
+
+            <div class="np-section">
+              <label class="lbl">Label</label>
+              <input class="np-input" value="Manager Review"/>
+
+              <label class="lbl">Reviewer</label>
+              <div class="picker">
+                <div class="seg sm">
+                  <button class="on">Human role</button><button>Agent</button>
+                </div>
+                <input class="np-input" value="Direct Manager"/>
+              </div>
+
+              <label class="lbl">Criteria <span class="lbl-add">+ add</span></label>
+              <div class="crit-row">
+                <span class="crit-tag">CHECKLIST</span>
+                <ul class="crit-list">
+                  <li>Receipt is attached and legible <span class="x">×</span></li>
+                  <li>Amount matches receipt <span class="x">×</span></li>
+                  <li>Expense category is valid <span class="x">×</span></li>
+                </ul>
+                <button class="link-mini">+ item</button>
+              </div>
+              <div class="crit-row">
+                <span class="crit-tag crit-hard">HARD</span>
+                <input class="np-input mono" value="input.amount > 0"/>
+                <div class="dim small">Amount must be positive</div>
+              </div>
+
+              <label class="lbl">Branches <span class="lbl-add">+ add</span></label>
+              <div class="branch-row">
+                <span class="branch-pill">approved</span>
+                <span class="dim">→</span>
+                <select class="np-input"><option>finance_check</option></select>
+              </div>
+              <div class="branch-row">
+                <span class="branch-pill branch-pill-warn">rejected</span>
+                <span class="dim">→</span>
+                <select class="np-input"><option>prepare_claim</option></select>
+              </div>
+            </div>
+
+            <div class="np-foot">
+              <button class="btn btn-danger-ghost">Delete node</button>
+              <button class="btn btn-primary">Apply</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- AGENTS LIST                                                 -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="agents">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ 06 — Agents</div>
+          <h1 class="page-title">Your <em>workforce</em> — automated and otherwise</h1>
+          <div class="page-sub">7 agents · 4 LLM-backed · 3 humans on-call · combined budget $4,800/mo</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary">+ New Agent</button>
+        </div>
+      </header>
+
+      <div class="agent-grid">
+        <article class="agent-card">
+          <div class="ac-head">
+            <div class="ac-avatar" style="background:#1a1a17;color:#f5f1e8">F</div>
+            <div class="ac-status ac-status-on">● online</div>
+          </div>
+          <h3>finance-agent</h3>
+          <div class="ac-role">Reads policy, validates receipts, approves under $500, escalates over.</div>
+          <div class="ac-meta">
+            <div><span class="dim">Model</span><b>Claude Sonnet 4.6</b></div>
+            <div><span class="dim">Active</span><b>3 issues</b></div>
+            <div><span class="dim">Budget</span><b>$1,120 / 1,500</b></div>
+          </div>
+          <div class="ac-skills">
+            <span class="chip">finance</span><span class="chip">policy</span><span class="chip">approvals</span><span class="chip">paperclip</span>
+          </div>
+          <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:74%"></div></div><span class="dim mono small">74% used</span></div>
+        </article>
+
+        <article class="agent-card">
+          <div class="ac-head">
+            <div class="ac-avatar" style="background:#c23b22;color:#f5f1e8">C</div>
+            <div class="ac-status ac-status-on">● online</div>
+          </div>
+          <h3>code-reviewer</h3>
+          <div class="ac-role">Reviews PRs against spec and team conventions, flags risky changes.</div>
+          <div class="ac-meta">
+            <div><span class="dim">Model</span><b>Claude Opus 4.7</b></div>
+            <div><span class="dim">Active</span><b>2 issues</b></div>
+            <div><span class="dim">Budget</span><b>$782 / 1,200</b></div>
+          </div>
+          <div class="ac-skills">
+            <span class="chip">code-review</span><span class="chip">typescript</span><span class="chip">go</span>
+          </div>
+          <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:65%"></div></div><span class="dim mono small">65% used</span></div>
+        </article>
+
+        <article class="agent-card">
+          <div class="ac-head">
+            <div class="ac-avatar" style="background:#b8932f;color:#1a1a17">Q</div>
+            <div class="ac-status ac-status-idle">○ idle</div>
+          </div>
+          <h3>qa-spotter</h3>
+          <div class="ac-role">Runs through QA scripts, files reproductions, attaches screenshots.</div>
+          <div class="ac-meta">
+            <div><span class="dim">Model</span><b>GPT-4o</b></div>
+            <div><span class="dim">Active</span><b>1 issue</b></div>
+            <div><span class="dim">Budget</span><b>$516 / 800</b></div>
+          </div>
+          <div class="ac-skills">
+            <span class="chip">qa</span><span class="chip">browser-automation</span>
+          </div>
+          <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:64%"></div></div><span class="dim mono small">64% used</span></div>
+        </article>
+
+        <article class="agent-card">
+          <div class="ac-head">
+            <div class="ac-avatar avatar-human">DK</div>
+            <div class="ac-status ac-status-on">● online</div>
+          </div>
+          <h3>Dr. Kahn <span class="dim small">— human</span></h3>
+          <div class="ac-role">Engineering Director. Final approval on PRs, budget escalations.</div>
+          <div class="ac-meta">
+            <div><span class="dim">Type</span><b>Human</b></div>
+            <div><span class="dim">Active</span><b>2 issues</b></div>
+            <div><span class="dim">SLA</span><b>≤ 4h business</b></div>
+          </div>
+          <div class="ac-skills">
+            <span class="chip">approvals</span><span class="chip">engineering</span>
+          </div>
+          <div class="ac-foot"><span class="dim mono small">avg response 38m</span></div>
+        </article>
+
+        <article class="agent-card">
+          <div class="ac-head">
+            <div class="ac-avatar" style="background:#4a7c59;color:#f5f1e8">D</div>
+            <div class="ac-status ac-status-off">◌ offline</div>
+          </div>
+          <h3>doc-writer</h3>
+          <div class="ac-role">Drafts release notes, internal docs, API references from PRs.</div>
+          <div class="ac-meta">
+            <div><span class="dim">Model</span><b>Claude Sonnet 4.6</b></div>
+            <div><span class="dim">Active</span><b>0 issues</b></div>
+            <div><span class="dim">Budget</span><b>$0 / 400</b></div>
+          </div>
+          <div class="ac-skills">
+            <span class="chip">documentation</span><span class="chip">writing</span>
+          </div>
+          <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:0%"></div></div><span class="dim mono small">paused</span></div>
+        </article>
+
+        <article class="agent-card agent-empty">
+          <div class="ae-plus">+</div>
+          <h3>Hire an agent</h3>
+          <div class="ac-role">Pick a model, give it skills + a system prompt, set a budget. Available immediately.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- AGENT DETAIL                                                -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="agent-detail">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow"><a class="crumb">Agents</a> / <a class="crumb">finance-agent</a></div>
+          <h1 class="page-title">Editing <em>finance-agent</em></h1>
+          <div class="page-sub">created 12 Jan 2026 · 1,124 issues handled · 99.2% policy match · last active 3m ago</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost">⏸ Pause agent</button>
+          <button class="btn btn-danger">⊘ Delete</button>
+          <button class="btn btn-primary">Save changes</button>
+        </div>
+      </header>
+
+      <div class="ad-grid">
+        <div class="panel ad-form">
+          <div class="panel-head"><div><div class="eyebrow">Identity</div></div></div>
+          <div class="form-row">
+            <label>Avatar</label>
+            <div class="emoji-pick">
+              <div class="ac-avatar lg" style="background:#1a1a17;color:#f5f1e8">F</div>
+              <div class="emoji-row">
+                <button>F</button><button>$</button><button>★</button><button>◎</button><button>⚙</button><button>✎</button><button>upload</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Name</label>
+            <input value="finance-agent"/>
+          </div>
+          <div class="form-row">
+            <label>Role description</label>
+            <input value="Reads expense policy, validates receipts, auto-approves under $500."/>
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label>Model</label>
+              <select>
+                <option>Claude Sonnet 4.6</option>
+                <option>Claude Opus 4.7</option>
+                <option>Claude Haiku 4.5</option>
+                <option>GPT-4o</option>
+              </select>
+            </div>
+            <div>
+              <label>Type</label>
+              <select><option>Automated (LLM)</option><option>Human</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Skills</label>
+            <div class="tag-input">
+              <span class="chip on">finance <span class="x">×</span></span>
+              <span class="chip on">policy <span class="x">×</span></span>
+              <span class="chip on">approvals <span class="x">×</span></span>
+              <span class="chip on">paperclip <span class="x">×</span></span>
+              <input placeholder="add skill…"/>
+            </div>
+          </div>
+
+          <div class="panel-head" style="margin-top:32px"><div><div class="eyebrow">Behaviour</div></div></div>
+          <div class="form-row">
+            <label>System prompt / instructions</label>
+            <textarea class="mono" rows="10">You are finance-agent for parasail's expense workflow.
+
+Rules:
+1. Verify the receipt is present and legible.
+2. Validate amount matches receipt to within $1.
+3. If amount &lt;= $500 AND category is in the approved list, approve.
+4. If amount &gt; $500, escalate to CFO with a one-paragraph rationale.
+5. Always cite the relevant policy section in your decision.
+
+Tone: terse, professional. Never speculate beyond evidence.</textarea>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div>
+              <label>Budget limit</label>
+              <div class="budget">
+                <input value="1500" class="budget-num"/>
+                <div class="seg sm"><button class="on">USD</button><button>tokens</button></div>
+                <span class="dim small">/ month</span>
+              </div>
+            </div>
+            <div>
+              <label>Concurrency cap</label>
+              <input value="5" type="number"/>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel ad-side">
+          <div class="panel-head"><div><div class="eyebrow">Current assignments</div></div></div>
+          <ul class="assignment-list">
+            <li>
+              <span class="mono dim">RMB-042</span>
+              <span>Q1 client dinner reimbursement</span>
+              <span class="badge badge-review">in_review</span>
+            </li>
+            <li>
+              <span class="mono dim">RMB-039</span>
+              <span>Office supplies — printer paper</span>
+              <span class="badge badge-progress">processing</span>
+            </li>
+            <li>
+              <span class="mono dim">RMB-038</span>
+              <span>Software subscription — Linear</span>
+              <span class="badge badge-progress">processing</span>
+            </li>
+          </ul>
+
+          <div class="panel-head" style="margin-top:24px"><div><div class="eyebrow">Recent activity</div></div></div>
+          <ul class="mini-feed">
+            <li><span class="mono dim">09:11</span> approved RMB-042</li>
+            <li><span class="mono dim">08:42</span> processed payment for RMB-041</li>
+            <li><span class="mono dim">08:01</span> escalated RMB-040 to CFO</li>
+            <li><span class="mono dim">07:30</span> paid RMB-039 — TX-7740812</li>
+            <li><span class="mono dim">06:14</span> approved RMB-037</li>
+          </ul>
+
+          <div class="panel-head" style="margin-top:24px"><div><div class="eyebrow">Spend this month</div></div></div>
+          <div class="spend-num">$1,120<span class="dim small"> / 1,500</span></div>
+          <div class="meter big"><div class="meter-fill" style="width:74%"></div></div>
+          <div class="dim small mono" style="margin-top:8px">avg $37.30/issue · projected $1,490 EOM</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- NEW ISSUE MODAL                                             -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="new-issue">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Demo of</div>
+          <h1 class="page-title">New issue <em>modal</em></h1>
+          <div class="page-sub">Triggered by "+ New Issue" anywhere in the app. Step 1 picks a template; step 2 fills in fields the template defines.</div>
+        </div>
+      </div>
+
+      <div class="modal-stage">
+
+        <!-- ====== STEP 1: PICK WORKFLOW ====== -->
+        <div class="modal modal-step" data-step="1">
+          <div class="modal-head">
+            <div>
+              <div class="eyebrow">Step 1 of 2</div>
+              <h3>Pick a <em>workflow template</em></h3>
+              <div class="dim small" style="margin-top:6px">Issues are always created from a template — it defines the stages, reviewers, and required inputs.</div>
+            </div>
+            <button class="np-close">×</button>
+          </div>
+
+          <div class="step-bar">
+            <div class="step on"><span>1</span> Pick workflow</div>
+            <div class="step-line"></div>
+            <div class="step"><span>2</span> Fill details</div>
+          </div>
+
+          <div class="form-row">
+            <input placeholder="🔍 Search 4 templates by name, tag, or skill…" />
+          </div>
+
+          <div class="tpl-grid tpl-grid-rich">
+            <div class="tpl tpl-rich on">
+              <div class="tpl-head">
+                <b>Reimbursement Approval</b>
+                <span class="tag tag-cool">finance</span>
+              </div>
+              <div class="dim small tpl-desc">Manager → Finance → CFO (over $500). Auto-approves under threshold; processes payment on success.</div>
+              <div class="tpl-mini">
+                <svg viewBox="0 0 280 30" preserveAspectRatio="none">
+                  <line x1="14" y1="15" x2="266" y2="15" stroke="#1a1a17" stroke-width="1"/>
+                  <circle cx="14" cy="15" r="5" fill="#4a7c59"/>
+                  <rect x="44" y="9" width="34" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="110,15 118,9 126,15 118,21" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="156,15 164,9 172,15 164,21" fill="#fff" stroke="#1a1a17"/>
+                  <rect x="200" y="9" width="34" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <circle cx="266" cy="15" r="5" fill="#1a1a17"/>
+                </svg>
+              </div>
+              <div class="tpl-foot">
+                <span><b>5</b> stages</span>
+                <span><b>3</b> inputs</span>
+                <span class="dim mono">v3 · 207 runs</span>
+                <span class="tpl-check">✓ selected</span>
+              </div>
+            </div>
+
+            <div class="tpl tpl-rich">
+              <div class="tpl-head">
+                <b>Bug Triage</b>
+                <span class="tag tag-hot">engineering</span>
+              </div>
+              <div class="dim small tpl-desc">Reproduce → Patch → QA → Deploy. Automated reproducer agent + human reviewer at QA gate.</div>
+              <div class="tpl-mini">
+                <svg viewBox="0 0 280 30" preserveAspectRatio="none">
+                  <line x1="14" y1="15" x2="266" y2="15" stroke="#1a1a17" stroke-width="1"/>
+                  <circle cx="14" cy="15" r="5" fill="#4a7c59"/>
+                  <rect x="44" y="9" width="34" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="120,15 128,9 136,15 128,21" fill="#fff" stroke="#1a1a17"/>
+                  <rect x="170" y="9" width="34" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <circle cx="266" cy="15" r="5" fill="#1a1a17"/>
+                </svg>
+              </div>
+              <div class="tpl-foot">
+                <span><b>4</b> stages</span>
+                <span><b>4</b> inputs</span>
+                <span class="dim mono">v2 · 118 runs</span>
+              </div>
+            </div>
+
+            <div class="tpl tpl-rich">
+              <div class="tpl-head">
+                <b>Feature PR Review</b>
+                <span class="tag tag-warm">engineering</span>
+              </div>
+              <div class="dim small tpl-desc">Author drafts spec → code-reviewer agent → QA agent → human merge approval. Hard test gates.</div>
+              <div class="tpl-mini">
+                <svg viewBox="0 0 280 30" preserveAspectRatio="none">
+                  <line x1="14" y1="15" x2="266" y2="15" stroke="#1a1a17" stroke-width="1"/>
+                  <circle cx="14" cy="15" r="5" fill="#4a7c59"/>
+                  <rect x="44" y="9" width="32" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="108,15 116,9 124,15 116,21" fill="#fff" stroke="#1a1a17"/>
+                  <rect x="156" y="9" width="32" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="218,15 226,9 234,15 226,21" fill="#fff" stroke="#1a1a17"/>
+                  <circle cx="266" cy="15" r="5" fill="#1a1a17"/>
+                </svg>
+              </div>
+              <div class="tpl-foot">
+                <span><b>5</b> stages</span>
+                <span><b>2</b> inputs</span>
+                <span class="dim mono">v5 · 304 runs</span>
+              </div>
+            </div>
+
+            <div class="tpl tpl-rich">
+              <div class="tpl-head">
+                <b>Vendor Onboarding</b>
+                <span class="tag tag-cool">procurement</span>
+              </div>
+              <div class="dim small tpl-desc">Procurement form → legal review → vendor master setup. Two-step approval process.</div>
+              <div class="tpl-mini">
+                <svg viewBox="0 0 280 30" preserveAspectRatio="none">
+                  <line x1="14" y1="15" x2="266" y2="15" stroke="#1a1a17" stroke-width="1"/>
+                  <circle cx="14" cy="15" r="5" fill="#4a7c59"/>
+                  <rect x="44" y="9" width="60" height="12" fill="#fff" stroke="#1a1a17"/>
+                  <polygon points="160,15 168,9 176,15 168,21" fill="#fff" stroke="#1a1a17"/>
+                  <circle cx="266" cy="15" r="5" fill="#1a1a17"/>
+                </svg>
+              </div>
+              <div class="tpl-foot">
+                <span><b>3</b> stages</span>
+                <span><b>3</b> inputs</span>
+                <span class="dim mono">v1 · 23 runs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="btn btn-ghost np-close">Cancel</button>
+            <div class="dim small"><b>Reimbursement Approval</b> selected · 3 required inputs on next step</div>
+            <button class="btn btn-primary" data-go-step="2">Continue → Fill details</button>
+          </div>
+        </div>
+
+        <!-- ====== STEP 2: FILL DETAILS ====== -->
+        <div class="modal modal-step modal-step-hidden" data-step="2">
+          <div class="modal-head">
+            <div>
+              <div class="eyebrow">Step 2 of 2 · Reimbursement Approval</div>
+              <h3>Fill in the <em>details</em></h3>
+            </div>
+            <button class="np-close">×</button>
+          </div>
+
+          <div class="step-bar">
+            <div class="step done"><span>1</span> Pick workflow</div>
+            <div class="step-line"></div>
+            <div class="step on"><span>2</span> Fill details</div>
+          </div>
+
+          <div class="form-row">
+            <label>Title</label>
+            <input value="Conference travel — SaaStr Annual" placeholder="One-line summary"/>
+          </div>
+          <div class="form-row">
+            <label>Description</label>
+            <textarea rows="3" placeholder="Add context for reviewers…">Flight + hotel for SaaStr Annual in San Mateo (May 12–14). Pre-approved by Dr. Kahn over Slack on April 23.</textarea>
+          </div>
+
+          <div class="template-fields">
+            <div class="tf-head">
+              <span class="eyebrow">Template fields</span>
+              <span class="dim small mono">defined by Reimbursement Approval v3</span>
+            </div>
+            <div class="form-row form-row-2">
+              <div>
+                <label>Reimbursement Amount (USD) <span class="req">*</span></label>
+                <input value="1420" type="number"/>
+              </div>
+              <div>
+                <label>Expense Description</label>
+                <input value="Conference travel"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Receipt <span class="req">*</span></label>
+              <div class="file-drop">
+                <span class="fd-icon">📎</span>
+                <div>
+                  <b>saastr-travel-bundle.pdf</b>
+                  <div class="dim small">412 KB · uploaded just now</div>
+                </div>
+                <a class="link-mini">replace</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="btn btn-ghost" data-go-step="1">← Back</button>
+            <div class="dim small">first stage will be assigned to <b>you</b> — Mira Hadley · Prepare Claim</div>
+            <button class="btn btn-primary">Create issue ↵</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>
