@@ -55,10 +55,17 @@
     });
   });
 
-  // agent card click → agent detail
-  document.querySelectorAll('.agent-card:not(.agent-empty)').forEach(el => {
-    el.addEventListener('click', () => show('agent-detail'));
+  // agent card actions: explicit Edit + Chat buttons
+  document.querySelectorAll('.ac-actions [data-action]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (btn.disabled) return;
+      const action = btn.dataset.action;
+      if (action === 'edit') show('agent-detail');
+      else if (action === 'chat') show('agent-chat');
+    });
   });
+  // empty card: hire flow → edit/create form
   document.querySelectorAll('.agent-empty').forEach(el => {
     el.addEventListener('click', () => show('agent-detail'));
   });

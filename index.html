@@ -34,6 +34,7 @@
       <a class="nav-item" data-page="builder"><span class="nav-num">05</span> Workflow Builder</a>
       <a class="nav-item" data-page="agents"><span class="nav-num">06</span> Agents</a>
       <a class="nav-item" data-page="agent-detail"><span class="nav-num">07</span> Agent Detail</a>
+      <a class="nav-item" data-page="agent-chat"><span class="nav-num">07a</span> Agent Chat</a>
 
       <div class="nav-section">Demo</div>
       <a class="nav-item" data-page="new-issue"><span class="nav-num">+</span> New Issue Modal</a>
@@ -1371,6 +1372,10 @@
             <span class="chip">finance</span><span class="chip">policy</span><span class="chip">approvals</span><span class="chip">paperclip</span>
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:74%"></div></div><span class="dim mono small">74% used</span></div>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
+          </div>
         </article>
 
         <article class="agent-card">
@@ -1389,6 +1394,10 @@
             <span class="chip">code-review</span><span class="chip">typescript</span><span class="chip">go</span>
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:65%"></div></div><span class="dim mono small">65% used</span></div>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
+          </div>
         </article>
 
         <article class="agent-card">
@@ -1407,6 +1416,10 @@
             <span class="chip">qa</span><span class="chip">browser-automation</span>
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:64%"></div></div><span class="dim mono small">64% used</span></div>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
+          </div>
         </article>
 
         <article class="agent-card">
@@ -1425,6 +1438,10 @@
             <span class="chip">approvals</span><span class="chip">engineering</span>
           </div>
           <div class="ac-foot"><span class="dim mono small">avg response 38m</span></div>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-primary btn-sm" data-action="chat">◇ Message</button>
+          </div>
         </article>
 
         <article class="agent-card">
@@ -1443,6 +1460,10 @@
             <span class="chip">documentation</span><span class="chip">writing</span>
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:0%"></div></div><span class="dim mono small">paused</span></div>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-primary btn-sm" data-action="chat" disabled>◇ Chat (offline)</button>
+          </div>
         </article>
 
         <article class="agent-card agent-empty">
@@ -1580,6 +1601,173 @@ Tone: terse, professional. Never speculate beyond evidence.</textarea>
           <div class="spend-num">$1,120<span class="dim small"> / 1,500</span></div>
           <div class="meter big"><div class="meter-fill" style="width:74%"></div></div>
           <div class="dim small mono" style="margin-top:8px">avg $37.30/issue · projected $1,490 EOM</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- AGENT CHAT                                                  -->
+    <!-- ========================================================== -->
+    <section class="page page-chat" data-page="agent-chat">
+      <header class="agent-chat-bar">
+        <div class="acb-left">
+          <a class="crumb" data-page="agents">← Agents</a>
+          <div class="acb-id">
+            <div class="ac-avatar md" style="background:#1a1a17;color:#f5f1e8">F</div>
+            <div>
+              <div class="acb-name">finance-agent <span class="ac-status ac-status-on" style="margin-left:8px">● online</span></div>
+              <div class="acb-meta dim small mono">Claude Sonnet 4.6 · $1,120 / 1,500 monthly · last active 3m ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="acb-right">
+          <button class="btn btn-ghost">⏸ Pause</button>
+          <button class="btn btn-ghost" data-page="agent-detail">✎ Edit agent →</button>
+        </div>
+      </header>
+
+      <div class="chat-grid">
+        <div class="chat-main">
+          <div class="chat-stream">
+            <div class="chat-day-divider"><span>Today · 27 April 2026</span></div>
+
+            <div class="chat-msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble">
+                Morning. What's on your plate today?
+                <div class="msg-time">09:14</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-agent">
+              <div class="msg-actor msg-actor-agent">F</div>
+              <div class="msg-bubble">
+                3 issues active right now:
+                <div class="agent-list-block">
+                  <div class="alb-row"><span class="mono dim">RMB-042</span> <span>Q1 client dinner</span> <span class="badge badge-review">in review</span></div>
+                  <div class="alb-row"><span class="mono dim">RMB-039</span> <span>Office supplies — printer paper</span> <span class="badge badge-progress">processing</span></div>
+                  <div class="alb-row"><span class="mono dim">RMB-038</span> <span>Linear subscription renewal</span> <span class="badge badge-progress">processing</span></div>
+                </div>
+                I'm waiting on the Manager Review checkpoint to release RMB-042 to me — should be momentary.
+                <div class="msg-time">09:14 · 412 tokens · $0.004</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble">
+                What's the status on RMB-040? It's been sitting a while.
+                <div class="msg-time">09:15</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-agent">
+              <div class="msg-actor msg-actor-agent">F</div>
+              <div class="msg-bubble">
+                <b>RMB-040 — Annual conference sponsorship.</b> I escalated it on April 25 at 11:08 because the amount ($5,800) is more than 11× my auto-approve threshold ($500). It's currently in <em>CFO Approval</em>; the reviewer is Dr. Kahn.
+                <div class="agent-cite">
+                  <span class="mono dim">policy</span> <a class="link">Sec 2.1 — Auto-approval limits</a>
+                </div>
+                Dr. Kahn has been online sporadically — average response time on his queue is 38m. I can ping the channel if you want me to nudge him.
+                <div class="msg-actions">
+                  <button class="btn-mini">Yes, send a nudge</button>
+                  <button class="btn-mini">Show full audit trail</button>
+                </div>
+                <div class="msg-time">09:15 · 1,084 tokens · $0.011</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble">
+                Quick policy check — what counts as a valid client entertainment expense under $500?
+                <div class="msg-time">09:17</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-agent">
+              <div class="msg-actor msg-actor-agent">F</div>
+              <div class="msg-bubble">
+                Per <b>Policy 3.4 — Sales · Client Entertainment</b>:
+                <ul class="agent-bullets">
+                  <li>Up to <b>$200</b> per attendee for <em>prospective</em> clients, attendees logged in CRM.</li>
+                  <li>Up to <b>$80</b> per attendee for <em>internal</em> attendees on the same expense.</li>
+                  <li>Receipt must show date, vendor, itemized line items (not just total).</li>
+                  <li>Alcohol is reimbursable up to <b>30%</b> of the meal subtotal.</li>
+                </ul>
+                Anything outside these bounds I'll surface as an anomaly even if amount &lt; $500. Reference: <a class="link">parasail/policies/expense.md#sec-3-4</a>
+                <div class="msg-time">09:17 · 612 tokens · $0.006</div>
+              </div>
+            </div>
+
+            <div class="chat-msg msg-user">
+              <div class="msg-actor">M</div>
+              <div class="msg-bubble msg-bubble-typing">
+                <div class="typing"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-composer">
+            <textarea placeholder="Message finance-agent — ask about issues, policy, or kick off a task…">Can you draft a one-line summary of this week's reimbursements for me?</textarea>
+            <div class="composer-actions">
+              <div class="composer-tools">
+                <button class="comp-btn" title="Attach file">📎</button>
+                <button class="comp-btn" title="Reference issue">#</button>
+                <button class="comp-btn" title="Mention">@</button>
+              </div>
+              <span class="dim small mono">⌘ + ↵ to send</span>
+              <button class="btn btn-primary btn-sm">Send →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="chat-aside">
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">About</div></div></div>
+            <p class="prose small">Reads expense policy, validates receipts, auto-approves under $500, escalates higher amounts to the CFO.</p>
+            <div class="ac-skills" style="margin-top:8px">
+              <span class="chip">finance</span><span class="chip">policy</span><span class="chip">approvals</span><span class="chip">paperclip</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">Active assignments · 3</div></div></div>
+            <ul class="assignment-list">
+              <li>
+                <span class="mono dim">RMB-042</span>
+                <span>Q1 client dinner</span>
+                <span class="badge badge-review">review</span>
+              </li>
+              <li>
+                <span class="mono dim">RMB-039</span>
+                <span>Office supplies</span>
+                <span class="badge badge-progress">paying</span>
+              </li>
+              <li>
+                <span class="mono dim">RMB-038</span>
+                <span>Linear subscription</span>
+                <span class="badge badge-progress">paying</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">Today's activity</div></div></div>
+            <ul class="mini-feed">
+              <li><span class="mono dim">09:11</span> approved RMB-042</li>
+              <li><span class="mono dim">08:42</span> processed RMB-041</li>
+              <li><span class="mono dim">08:01</span> escalated RMB-040 → CFO</li>
+              <li><span class="mono dim">07:30</span> paid RMB-039 — TX-7740812</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">Spend this month</div></div></div>
+            <div class="spend-num" style="font-size:28px">$1,120<span class="dim small"> / 1,500</span></div>
+            <div class="meter big"><div class="meter-fill" style="width:74%"></div></div>
+            <div class="dim small mono" style="margin-top:6px">74% used · projected $1,490 EOM</div>
+          </div>
         </aside>
       </div>
     </section>
