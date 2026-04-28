@@ -731,6 +731,44 @@
     </section>
 
     <!-- ========================================================== -->
+    <!-- MY ISSUES                                                   -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="my-issues">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ My Issues</div>
+          <h1 class="page-title">My <em>issues</em> &amp; requests</h1>
+          <div class="page-sub">Issues assigned to you or awaiting your action.</div>
+        </div>
+        <div class="head-actions">
+          <div class="role-switcher">
+            <span class="rs-label">View as</span>
+            <select class="rs-select" id="role-select-9">
+              <option value="admin" selected>Admin · Mira H.</option>
+              <option value="employee">Employee · James R.</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">+ New Issue</button>
+        </div>
+      </header>
+      <!-- Filter chips -->
+      <div class="filter-row">
+        <button class="chip chip-on">Mine</button>
+        <button class="chip">Assigned to me</button>
+        <button class="chip">Awaiting my action</button>
+      </div>
+      <!-- Issues assigned to Mira -->
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Updated</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">RMB-038</td><td>Q1 reimbursement batch — Marketing</td><td><span class="badge badge-review">In Review</span></td><td>Med</td><td>Mira H.</td><td>2h ago</td></tr>
+          <tr><td class="mono">RMB-035</td><td>Vendor contract renewal — Figma</td><td><span class="badge badge-open">Open</span></td><td>High</td><td>Mira H.</td><td>1d ago</td></tr>
+          <tr><td class="mono">RMB-029</td><td>Annual software audit — Q4</td><td><span class="badge badge-review">In Review</span></td><td>Low</td><td>Mira H.</td><td>3d ago</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========================================================== -->
     <!-- ISSUES LIST                                                 -->
     <!-- ========================================================== -->
     <section class="page" data-page="issues">
@@ -1859,6 +1897,196 @@
             </div>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PEOPLE                                                      -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="people">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ T4 — People</div>
+          <h1 class="page-title">Your <em>team</em> &amp; their twins</h1>
+          <div class="page-sub">9 members · 6 twins active · 2 offline · 2 not enabled</div>
+        </div>
+        <div class="head-actions">
+          <div class="role-switcher">
+            <span class="rs-label">View as</span>
+            <select class="rs-select" id="role-select-8">
+              <option value="admin" selected>Admin · Mira H.</option>
+              <option value="employee">Employee · James R.</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter row -->
+      <div class="filter-row">
+        <button class="chip chip-on">All</button>
+        <button class="chip">Engineering</button>
+        <button class="chip">Product</button>
+        <button class="chip">Finance</button>
+        <button class="chip">Design</button>
+        <button class="chip">Analytics</button>
+        <input class="chip-search" type="text" placeholder="Search people…" style="border:1px solid rgba(26,26,23,0.12);border-radius:100px;padding:4px 12px;font-size:12px;font-family:'Geist',sans-serif;outline:none;background:#fff;">
+      </div>
+
+      <!-- People grid -->
+      <div class="people-grid">
+
+        <!-- 1. Mira Hadley — current user -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#1a1a17;color:#f5f1e8;">
+            M
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Mira Hadley</div>
+          <div class="pc-role">Workspace Admin</div>
+          <div class="pc-dept">Operations</div>
+          <span class="pill pill-ok">● 在线</span>
+          <div class="pc-train">Twin 训练度: 92%</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm btn-primary" data-page="my-ai">→ My AI</button>
+          </div>
+        </div>
+
+        <!-- 2. James R. -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#c23b22;color:#f5f1e8;">
+            J
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">James R.</div>
+          <div class="pc-role">Engineer</div>
+          <div class="pc-dept">Engineering</div>
+          <span class="pill pill-ok">● 在线</span>
+          <div class="pc-train">Last refresh: 2d ago</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with James</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with James AI</button>
+          </div>
+        </div>
+
+        <!-- 3. Wei Chen -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#2563eb;color:#f5f1e8;">
+            W
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Wei Chen</div>
+          <div class="pc-role">Product Manager</div>
+          <div class="pc-dept">Product</div>
+          <span class="pill pill-ok">● 在线</span>
+          <div class="pc-train">Twin 训练度: 87%</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Wei</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with Wei AI</button>
+          </div>
+        </div>
+
+        <!-- 4. Sara Lopez -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#16a34a;color:#f5f1e8;">
+            S
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Sara Lopez</div>
+          <div class="pc-role">Finance Lead</div>
+          <div class="pc-dept">Finance</div>
+          <span class="pill pill-gray">○ 离线</span>
+          <div class="pc-train">Last refresh: 5d ago</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Sara</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with Sara AI</button>
+          </div>
+        </div>
+
+        <!-- 5. Tom Park -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#9333ea;color:#f5f1e8;">
+            T
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Tom Park</div>
+          <div class="pc-role">Engineering Manager</div>
+          <div class="pc-dept">Engineering</div>
+          <span class="pill pill-ok">● 在线</span>
+          <div class="pc-train">Twin 训练度: 74%</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Tom</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with Tom AI</button>
+          </div>
+        </div>
+
+        <!-- 6. Aiko N. -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#ea580c;color:#f5f1e8;">
+            A
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Aiko N.</div>
+          <div class="pc-role">Designer</div>
+          <div class="pc-dept">Design</div>
+          <span class="pill pill-gray">○ 离线</span>
+          <div class="pc-train">Last refresh: 1d ago</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Aiko</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with Aiko AI</button>
+          </div>
+        </div>
+
+        <!-- 7. Raj K. -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#0891b2;color:#f5f1e8;">
+            R
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Raj K.</div>
+          <div class="pc-role">Data Analyst</div>
+          <div class="pc-dept">Analytics</div>
+          <span class="pill pill-muted">未启用</span>
+          <div class="pc-train">&nbsp;</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Raj</button>
+            <button class="btn btn-sm" disabled>Chat with Raj AI</button>
+          </div>
+        </div>
+
+        <!-- 8. Nina S. -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#be185d;color:#f5f1e8;">
+            N
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Nina S.</div>
+          <div class="pc-role">Legal Counsel</div>
+          <div class="pc-dept">Legal</div>
+          <span class="pill pill-ok">● 在线</span>
+          <div class="pc-train">Last refresh: 3h ago</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Nina</button>
+            <button class="btn btn-sm btn-accent" data-page="agent-chat">Chat with Nina AI</button>
+          </div>
+        </div>
+
+        <!-- 9. Leo B. -->
+        <div class="person-card">
+          <div class="avatar avatar-lg" style="background:#854d0e;color:#f5f1e8;">
+            L
+            <span class="ai-badge">AI</span>
+          </div>
+          <div class="pc-name">Leo B.</div>
+          <div class="pc-role">Sales Lead</div>
+          <div class="pc-dept">Sales</div>
+          <span class="pill pill-muted">未启用</span>
+          <div class="pc-train">&nbsp;</div>
+          <div class="pc-actions">
+            <button class="btn btn-sm" disabled>Chat with Leo</button>
+            <button class="btn btn-sm" disabled>Chat with Leo AI</button>
+          </div>
+        </div>
+
       </div>
     </section>
 
