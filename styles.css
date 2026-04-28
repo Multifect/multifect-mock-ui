@@ -2033,3 +2033,31 @@ b, strong { font-weight: 600; }
   color: var(--accent);
   font-weight: 600;
 }
+
+/* ===== Role Switcher ===== */
+.role-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(26,26,23,0.12);
+  border-radius: 6px;
+  background: #fafaf6;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  margin-right: 12px;
+}
+.rs-label { color: #7a7a73; text-transform: uppercase; letter-spacing: 0.06em; }
+.rs-select {
+  border: none;
+  background: transparent;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a17;
+  cursor: pointer;
+}
+
+/* employee-mode visibility primitives (used in later tasks) */
+body.role-employee [data-role-only="admin"] { display: none !important; }
+body.role-admin    [data-role-only="employee"] { display: none !important; }

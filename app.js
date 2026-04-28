@@ -166,4 +166,36 @@
       e.target.classList.add('on');
     });
   });
+
+  // ===== Role state =====
+  const ROLE_KEY = 'multifect:role';
+  function applyRole(role) {
+    document.body.classList.remove('role-admin', 'role-employee');
+    document.body.classList.add('role-' + role);
+    // sync all role-select dropdowns
+    document.querySelectorAll('.rs-select').forEach(sel => { sel.value = role; });
+    // sync sidebar user-tag display
+    const tag = document.querySelector('.user-tag');
+    if (tag) {
+      if (role === 'admin') {
+        tag.innerHTML = '<div class="avatar avatar-sm" style="background:#1a1a17;color:#f5f1e8">M</div>'
+          + '<div><div class="user-name">Mira Hadley</div><div class="user-role">Workspace Admin</div></div>';
+      } else {
+        tag.innerHTML = '<div class="avatar avatar-sm" style="background:#c23b22;color:#f5f1e8">J</div>'
+          + '<div><div class="user-name">James R.</div><div class="user-role">Engineering</div></div>';
+      }
+    }
+    try { localStorage.setItem(ROLE_KEY, role); } catch (e) {}
+  }
+  let initialRole = 'admin';
+  try {
+    const saved = localStorage.getItem(ROLE_KEY);
+    if (saved === 'admin' || saved === 'employee') initialRole = saved;
+  } catch (e) {}
+  applyRole(initialRole);
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.classList.contains('rs-select')) {
+      applyRole(e.target.value);
+    }
+  });
 })();
