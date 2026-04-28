@@ -2235,13 +2235,13 @@ body.role-admin    [data-role-only="employee"] { display: none !important; }
 /* ===== My AI ===== */
 .myai-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; margin-top: 16px; }
 .myai-chat { background: #fafaf6; border: 1px solid rgba(26,26,23,0.08); border-radius: 8px; display: flex; flex-direction: column; min-height: 540px; }
-.chat-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(194,59,34,0.06); border-bottom: 1px solid rgba(26,26,23,0.08); font-size: 13px; }
+.myai-chat .chat-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(194,59,34,0.06); border-bottom: 1px solid rgba(26,26,23,0.08); font-size: 13px; }
 .myai-chat .chat-stream { flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
 .myai-chat .msg { max-width: 80%; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.5; }
-.msg-ai { background: #fff; border: 1px solid rgba(26,26,23,0.08); align-self: flex-start; }
-.msg-me { background: #1a1a17; color: #f5f1e8; align-self: flex-end; }
+.myai-chat .msg-ai { background: #fff; border: 1px solid rgba(26,26,23,0.08); align-self: flex-start; }
+.myai-chat .msg-me { background: #1a1a17; color: #f5f1e8; align-self: flex-end; }
 .myai-chat .msg-actor { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; margin-bottom: 4px; width: auto; height: auto; background: transparent; color: inherit; }
-.msg-body { font-size: 13.5px; line-height: 1.5; }
+.myai-chat .msg-body { font-size: 13.5px; line-height: 1.5; }
 .myai-chat .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(26,26,23,0.08); background: #fff; }
 .myai-chat .chat-input textarea { flex: 1; resize: none; min-height: 56px; font-family: 'Geist', sans-serif; font-size: 13px; border: 1px solid rgba(26,26,23,0.12); border-radius: 6px; padding: 10px 12px; }
 
