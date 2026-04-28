@@ -552,6 +552,7 @@ b, strong { font-weight: 600; }
   letter-spacing: 0;
   border: 1px solid var(--rule);
   text-transform: uppercase;
+  position: relative;
 }
 .avatar-sm { width: 24px; height: 24px; font-size: 10px; }
 .avatar-human {
