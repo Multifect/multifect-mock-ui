@@ -1,4 +1,4 @@
-// Paperclip mock — sidebar navigation between pages.
+// Multifect mock — sidebar navigation between pages.
 // Static mock; clicking a sidebar item swaps the visible <section.page>.
 
 (function () {
@@ -9,7 +9,7 @@
     pages.forEach(p => p.classList.toggle('active', p.dataset.page === pageId));
     navItems.forEach(n => n.classList.toggle('active', n.dataset.page === pageId));
     // remember
-    try { localStorage.setItem('paperclip:page', pageId); } catch (e) {}
+    try { localStorage.setItem('multifect:page', pageId); } catch (e) {}
     // scroll to top of main on switch
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -24,7 +24,7 @@
   // initial: restore last or default to 'dashboard'
   let initial = 'dashboard';
   try {
-    const saved = localStorage.getItem('paperclip:page');
+    const saved = localStorage.getItem('multifect:page');
     if (saved && document.querySelector(`.page[data-page="${saved}"]`)) initial = saved;
   } catch (e) {}
   show(initial);
