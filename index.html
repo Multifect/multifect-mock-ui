@@ -2116,7 +2116,7 @@
               <option value="employee">Employee · James R.</option>
             </select>
           </div>
-          <button class="btn btn-primary">+ New Agent</button>
+          <button class="btn btn-primary" data-role-only="admin">+ New Agent</button>
         </div>
       </header>
 
@@ -2138,7 +2138,7 @@
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:74%"></div></div><span class="dim mono small">74% used</span></div>
           <div class="ac-actions">
-            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-role-only="admin">✎ Edit</button>
             <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
           </div>
         </article>
@@ -2160,7 +2160,7 @@
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:65%"></div></div><span class="dim mono small">65% used</span></div>
           <div class="ac-actions">
-            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-role-only="admin">✎ Edit</button>
             <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
           </div>
         </article>
@@ -2182,7 +2182,7 @@
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:64%"></div></div><span class="dim mono small">64% used</span></div>
           <div class="ac-actions">
-            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-role-only="admin">✎ Edit</button>
             <button class="btn btn-primary btn-sm" data-action="chat">◇ Chat</button>
           </div>
         </article>
@@ -2204,7 +2204,7 @@
           </div>
           <div class="ac-foot"><span class="dim mono small">avg response 38m</span></div>
           <div class="ac-actions">
-            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-role-only="admin">✎ Edit</button>
             <button class="btn btn-primary btn-sm" data-action="chat">◇ Message</button>
           </div>
         </article>
@@ -2226,12 +2226,12 @@
           </div>
           <div class="ac-foot"><div class="meter"><div class="meter-fill" style="width:0%"></div></div><span class="dim mono small">paused</span></div>
           <div class="ac-actions">
-            <button class="btn btn-ghost btn-sm" data-action="edit">✎ Edit</button>
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-role-only="admin">✎ Edit</button>
             <button class="btn btn-primary btn-sm" data-action="chat" disabled>◇ Chat (offline)</button>
           </div>
         </article>
 
-        <article class="agent-card agent-empty">
+        <article class="agent-card agent-empty" data-role-only="admin">
           <div class="ae-plus">+</div>
           <h3>Hire an agent</h3>
           <div class="ac-role">Pick a model, give it skills + a system prompt, set a budget. Available immediately.</div>
