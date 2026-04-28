@@ -2283,3 +2283,6 @@ body.role-admin    [data-role-only="employee"] { display: none !important; }
 .pill-gray { background: rgba(26,26,23,0.06); color: #7a7a73; border-radius: 100px; padding: 2px 10px; font-size: 11px; font-family: 'Geist Mono', monospace; }
 .pill-muted { background: rgba(26,26,23,0.04); color: #b0b0a8; border-radius: 100px; padding: 2px 10px; font-size: 11px; font-family: 'Geist Mono', monospace; }
 .btn-accent { background: #c23b22; color: #f5f1e8; border-color: #c23b22; }
+
+/* ===== Chat read-only banner ===== */
+.chat-readonly-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(194,59,34,0.06); border-bottom: 1px solid rgba(26,26,23,0.08); font-size: 13px; }

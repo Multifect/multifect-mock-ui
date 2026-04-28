@@ -62,7 +62,7 @@
       if (btn.disabled) return;
       const action = btn.dataset.action;
       if (action === 'edit') show('agent-detail');
-      else if (action === 'chat') show('agent-chat');
+      else if (action === 'chat') { hideChatReadonlyBanner(); show('agent-chat'); }
     });
   });
   // empty card: hire flow → edit/create form
@@ -267,6 +267,29 @@
   if (histClose) histClose.addEventListener('click', () => {
     const h = document.getElementById('doc-history');
     if (h) h.hidden = true;
+  });
+
+  // ===== Read-only twin chat banner =====
+  function hideChatReadonlyBanner() {
+    const b = document.getElementById('chat-readonly-banner');
+    if (b) b.style.display = 'none';
+  }
+  function showChatReadonlyBanner(personName) {
+    const b = document.getElementById('chat-readonly-banner');
+    if (b) b.style.display = '';
+    const n = document.getElementById('chat-readonly-name');
+    if (n) n.textContent = personName;
+  }
+
+  // People page twin chat buttons
+  document.querySelectorAll('.pc-actions .btn-accent[data-page="agent-chat"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Extract name: button text is "Chat with [Name] AI" → grab [Name]
+      const match = btn.textContent.trim().match(/^Chat with (.+?) AI$/);
+      if (match) showChatReadonlyBanner(match[1]);
+      show('agent-chat');
+    });
   });
 
   // ===== My AI tabs =====
