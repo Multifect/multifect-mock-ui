@@ -137,12 +137,13 @@ b, strong { font-weight: 600; }
 
 .nav { padding: 14px 0; flex: 1; overflow: auto; }
 .nav-section {
+  margin-top: 18px;
+  padding: 0 14px;
   font-family: var(--font-mono);
-  text-transform: uppercase;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-dim);
-  padding: 14px 18px 6px;
 }
 .nav-item {
   display: flex; align-items: center; gap: 10px;
@@ -2063,16 +2064,6 @@ body.role-employee [data-role-only="admin"] { display: none !important; }
 body.role-admin    [data-role-only="employee"] { display: none !important; }
 
 /* ===== Sidebar new sections ===== */
-.nav-section {
-  margin-top: 18px;
-  padding: 0 14px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #7a7a73;
-}
-.nav-section:first-of-type { margin-top: 0; }
 .nav-note {
   padding: 4px 14px 8px;
   font-size: 10.5px;
