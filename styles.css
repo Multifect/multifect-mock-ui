@@ -2061,3 +2061,23 @@ b, strong { font-weight: 600; }
 /* employee-mode visibility primitives (used in later tasks) */
 body.role-employee [data-role-only="admin"] { display: none !important; }
 body.role-admin    [data-role-only="employee"] { display: none !important; }
+
+/* ===== Sidebar new sections ===== */
+.nav-section {
+  margin-top: 18px;
+  padding: 0 14px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a7a73;
+}
+.nav-section:first-of-type { margin-top: 0; }
+.nav-note {
+  padding: 4px 14px 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #9a9a93;
+  font-style: italic;
+}
+.nav-demo .nav-num { color: #b8932f; }

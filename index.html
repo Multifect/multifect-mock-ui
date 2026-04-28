@@ -25,28 +25,32 @@
     </div>
 
     <nav class="nav">
-      <div class="nav-section">Workspace</div>
-      <a class="nav-item" data-page="dashboard"><span class="nav-num">01</span> Dashboard</a>
-      <a class="nav-item active" data-page="issues"><span class="nav-num">02</span> Issues <span class="nav-badge">14</span></a>
-      <a class="nav-item" data-page="issue-detail"><span class="nav-num">03</span> Issue Detail</a>
-      <a class="nav-item" data-page="workflows"><span class="nav-num">04</span> Workflows</a>
-      <a class="nav-item" data-page="workflow-detail"><span class="nav-num">04a</span> Workflow Detail</a>
-      <a class="nav-item" data-page="builder"><span class="nav-num">05</span> Workflow Builder</a>
-      <a class="nav-item" data-page="agents"><span class="nav-num">06</span> Agents</a>
-      <a class="nav-item" data-page="agent-detail"><span class="nav-num">07</span> Agent Detail</a>
-      <a class="nav-item" data-page="agent-chat"><span class="nav-num">07a</span> Agent Chat</a>
+      <div class="nav-section" data-role-only="admin">Admin</div>
+      <a class="nav-item" data-page="cockpit" data-role-only="admin"><span class="nav-num">A1</span> Cockpit</a>
+      <a class="nav-item" data-page="settings" data-role-only="admin"><span class="nav-num">A2</span> 企业设置</a>
+      <a class="nav-item" data-page="builder" data-role-only="admin"><span class="nav-num">A3</span> Workflow Builder</a>
 
-      <div class="nav-section">Demo</div>
-      <a class="nav-item" data-page="new-issue"><span class="nav-num">+</span> New Issue Modal</a>
+      <div class="nav-section">My</div>
+      <a class="nav-item" data-page="dashboard"><span class="nav-num">M1</span> Dashboard</a>
+      <a class="nav-item" data-page="my-ai"><span class="nav-num">M2</span> My AI</a>
+      <a class="nav-item" data-page="my-issues"><span class="nav-num">M3</span> My Issues</a>
+
+      <div class="nav-section">Team</div>
+      <a class="nav-item" data-page="issues" data-role-only="admin"><span class="nav-num">T1</span> Issues</a>
+      <a class="nav-item" data-page="workflows"><span class="nav-num">T2</span> Workflows</a>
+      <a class="nav-item" data-page="agents"><span class="nav-num">T3</span> Agents</a>
+      <a class="nav-item" data-page="people"><span class="nav-num">T4</span> People</a>
+
+      <div class="nav-section">Demo Pages</div>
+      <div class="nav-note">以下页面均可从上方实际页面自然点击进入，此处仅为 demo 跳转方便而保留。</div>
+      <a class="nav-item nav-demo" data-page="issue-detail"><span class="nav-num">D1</span> Issue Detail</a>
+      <a class="nav-item nav-demo" data-page="workflow-detail"><span class="nav-num">D2</span> Workflow Detail</a>
+      <a class="nav-item nav-demo" data-page="agent-detail"><span class="nav-num">D3</span> Agent Detail</a>
+      <a class="nav-item nav-demo" data-page="agent-chat"><span class="nav-num">D4</span> Agent Chat</a>
+      <a class="nav-item nav-demo" data-page="new-issue"><span class="nav-num">D5</span> New Issue Modal</a>
     </nav>
 
     <div class="sidebar-foot">
-      <div class="sidebar-meta">
-        <div class="meta-row"><span>Tokens this cycle</span><b>2.41M</b></div>
-        <div class="meta-row"><span>Budget remaining</span><b class="ok">68%</b></div>
-        <div class="meter"><div class="meter-fill" style="width:32%"></div></div>
-      </div>
-      <a class="nav-item small">⚙ Settings</a>
       <div class="user-tag">
         <div class="avatar avatar-sm" style="background:#1a1a17;color:#f5f1e8">M</div>
         <div><div class="user-name">Mira Hadley</div><div class="user-role">Workspace Admin</div></div>
