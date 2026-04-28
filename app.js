@@ -214,6 +214,8 @@
   document.addEventListener('click', (e) => {
     const action = e.target.dataset && e.target.dataset.docAction;
     if (!action) return;
+    const settingsPage = document.querySelector('.page[data-page="settings"]');
+    if (!settingsPage || !settingsPage.classList.contains('active')) return;
     if (action === 'history') {
       const hist = document.getElementById('doc-history');
       if (hist) hist.hidden = !hist.hidden;
@@ -229,7 +231,8 @@
         span.textContent = '● Approved · live';
         e.target.replaceWith(span);
       }
-      const railItem = document.querySelector('.doc-item[data-doc="budget"] .pill');
+      const docKey = view && view.dataset.docView;
+      const railItem = docKey ? document.querySelector('.doc-item[data-doc="' + docKey + '"] .pill') : null;
       if (railItem) { railItem.className = 'pill pill-ok'; railItem.textContent = '● live'; }
     } else if (action === 'edit') {
       const view = e.target.closest('.doc-view');
@@ -249,6 +252,7 @@
         pre.textContent = ta.value;
         ta.replaceWith(pre);
       }
+      if (!view) return;
       if (!view.querySelector('.doc-banner')) {
         const b = document.createElement('div');
         b.className = 'doc-banner doc-banner-warn';
