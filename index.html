@@ -1217,7 +1217,7 @@
               <option value="employee">Employee · James R.</option>
             </select>
           </div>
-          <button class="btn btn-primary">+ New Workflow</button>
+          <button class="btn btn-primary" data-role-only="admin">+ New Workflow</button>
         </div>
       </header>
 
@@ -1313,7 +1313,7 @@
           </div>
         </div>
 
-        <div class="wf-card wf-empty">
+        <div class="wf-card wf-empty" data-role-only="admin">
           <div class="wf-plus">+</div>
           <h3>Create new workflow</h3>
           <p class="wf-desc">Describe it to the AI, or start from a blank canvas.</p>
@@ -1344,10 +1344,10 @@
               <option value="employee">Employee · James R.</option>
             </select>
           </div>
-          <button class="btn btn-ghost">⎘ Duplicate</button>
+          <button class="btn btn-ghost" data-role-only="admin">⎘ Duplicate</button>
           <button class="btn btn-ghost">⎙ Export YAML</button>
-          <button class="btn btn-danger">⏸ Disable</button>
-          <button class="btn btn-primary" data-page="builder">✎ Edit in Builder</button>
+          <button class="btn btn-danger" data-role-only="admin">⏸ Disable</button>
+          <button class="btn btn-primary" data-page="builder" data-role-only="admin">✎ Edit in Builder</button>
         </div>
       </header>
 
