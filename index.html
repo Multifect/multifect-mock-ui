@@ -369,6 +369,204 @@
     </section>
 
     <!-- ========================================================== -->
+    <!-- 企业设置 — Constraint Files (admin only)                    -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="settings">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ Settings · 企业约束文件</div>
+          <h1 class="page-title">企业「宪法」<em>— 所有 agent 执行任务前必须 check.</em></h1>
+          <div class="page-sub">All changes require admin sign-off. Versions are kept and auditable.</div>
+        </div>
+        <div class="head-actions">
+          <div class="role-switcher">
+            <span class="rs-label">View as</span>
+            <select class="rs-select" id="role-select-settings">
+              <option value="admin" selected>Admin · Mira H.</option>
+              <option value="employee">Employee · James R.</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="settings-layout">
+        <!-- LEFT: doc list -->
+        <aside class="settings-rail">
+          <div class="rail-head">Documents</div>
+          <ul class="doc-list">
+            <li class="doc-item active" data-doc="rules">
+              <div class="doc-name">rules.md</div>
+              <div class="doc-meta">v3 · <span class="pill pill-ok">● live</span></div>
+            </li>
+            <li class="doc-item" data-doc="arrangements">
+              <div class="doc-name">confirmed_arrangements.md</div>
+              <div class="doc-meta">v7 · <span class="pill pill-ok">● live</span></div>
+            </li>
+            <li class="doc-item" data-doc="templates">
+              <div class="doc-name">workflow_templates.md</div>
+              <div class="doc-meta">v2 · <span class="pill pill-ok">● live</span></div>
+            </li>
+            <li class="doc-item" data-doc="budget">
+              <div class="doc-name">budget_caps.md</div>
+              <div class="doc-meta">v5 · <span class="pill pill-warn">⚠ pending sign-off</span></div>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- RIGHT: doc viewer -->
+        <section class="settings-pane">
+          <!-- rules.md (default active) -->
+          <div class="doc-view active" data-doc-view="rules">
+            <div class="doc-header">
+              <div>
+                <h2>rules.md <span class="doc-version">v3</span></h2>
+                <div class="doc-trail">Live since 2026-03-15 · last edited by Mira Hadley · referenced by 6 agents</div>
+              </div>
+              <div class="doc-actions">
+                <button class="btn btn-ghost" data-doc-action="history">History</button>
+                <button class="btn btn-primary" data-doc-action="edit">Edit</button>
+              </div>
+            </div>
+            <div class="doc-body">
+<pre>
+# Company Rules
+
+## Approvals
+- Reimbursements ≤ $500 may be auto-approved by finance-agent.
+- Reimbursements > $500 require human CFO review.
+- Code merges to `main` require code-reviewer pass + 1 human approver.
+
+## What agents may NOT do
+- Send external emails without human review.
+- Commit secrets or credentials to any repository.
+- Change anyone's compensation, title, or org structure.
+
+## Escalation
+- If an agent is unsure, escalate to the workflow's designated human owner.
+- All escalations must include: trigger, options considered, and recommended action.
+</pre>
+            </div>
+          </div>
+
+          <!-- confirmed_arrangements.md -->
+          <div class="doc-view" data-doc-view="arrangements">
+            <div class="doc-header">
+              <div>
+                <h2>confirmed_arrangements.md <span class="doc-version">v7</span></h2>
+                <div class="doc-trail">Live since 2026-04-19 · last edited by Mira Hadley · referenced by 9 agents</div>
+              </div>
+              <div class="doc-actions">
+                <button class="btn btn-ghost" data-doc-action="history">History</button>
+                <button class="btn btn-primary" data-doc-action="edit">Edit</button>
+              </div>
+            </div>
+            <div class="doc-body">
+<pre>
+# Confirmed Arrangements (Q2 2026)
+
+## Team
+- Engineering owner: James R.
+- Finance owner: Dr. Kahn
+- QA owner: Priya M.
+
+## Schedules
+- Mira OOO: May 6 — May 13 (delegate: James R.)
+- Quarterly review: June 28
+- Hiring freeze through end of Q2
+
+## Budgets
+- Engineering tooling: $24k Q2
+- Marketing: $48k Q2
+</pre>
+            </div>
+          </div>
+
+          <!-- workflow_templates.md -->
+          <div class="doc-view" data-doc-view="templates">
+            <div class="doc-header">
+              <div>
+                <h2>workflow_templates.md <span class="doc-version">v2</span></h2>
+                <div class="doc-trail">Live since 2026-02-08 · last edited by Dr. Kahn · referenced by 4 workflows</div>
+              </div>
+              <div class="doc-actions">
+                <button class="btn btn-ghost" data-doc-action="history">History</button>
+                <button class="btn btn-primary" data-doc-action="edit">Edit</button>
+              </div>
+            </div>
+            <div class="doc-body">
+<pre>
+# Workflow Templates — system-level constraints
+
+## Reimbursement Approval (template v3)
+- Step 1: Submit (human)
+- Step 2: Finance review (finance-agent or human Finance)
+- Step 3: CFO review (human, if amount &gt; $500)
+- Step 4: Disbursement (finance-agent)
+
+## Bug Triage (template v2)
+- Step 1: Report (human)
+- Step 2: Repro check (qa-spotter)
+- Step 3: Severity tag (qa-spotter or human QA)
+- Step 4: Engineering routing (human Eng owner)
+</pre>
+            </div>
+          </div>
+
+          <!-- budget_caps.md (pending sign-off) -->
+          <div class="doc-view" data-doc-view="budget">
+            <div class="doc-banner doc-banner-warn">
+              ⚠ <b>Pending sign-off.</b> Submitted by Mira Hadley at 09:14 today. Click Approve to promote v5 to live.
+            </div>
+            <div class="doc-header">
+              <div>
+                <h2>budget_caps.md <span class="doc-version">v5 (proposed)</span></h2>
+                <div class="doc-trail">v4 currently live since 2026-04-01 · diff: +6 / −2 lines · referenced by 3 agents</div>
+              </div>
+              <div class="doc-actions">
+                <button class="btn btn-ghost" data-doc-action="history">History</button>
+                <button class="btn btn-primary" data-doc-action="approve">Approve</button>
+              </div>
+            </div>
+            <div class="doc-body">
+<pre>
+# Budget Caps (v5 proposed)
+
+## Auto-approve thresholds
+- finance-agent: ≤ $750 (was $500)        ← changed
+- code-reviewer: no spend
+- qa-spotter: ≤ $50 for tooling           ← new
+
+## Hard ceilings (require CFO)
+- Single line item: $5,000
+- Monthly per-team: $25,000
+
+## Token budget per agent (monthly)
+- finance-agent: 1.5M tokens
+- code-reviewer: 1.0M tokens
+- qa-spotter: 750K tokens
+</pre>
+            </div>
+          </div>
+
+          <!-- HISTORY DRAWER (hidden by default) -->
+          <div class="doc-history" id="doc-history" hidden>
+            <div class="doc-history-head">
+              <h3>Version history</h3>
+              <button class="btn btn-ghost" id="doc-history-close">×</button>
+            </div>
+            <ul class="version-list">
+              <li><span class="mono">v5</span> — proposed by Mira · 2026-04-28 09:14 · <span class="diff-badge">+6 / −2</span> · <a class="link">view diff</a></li>
+              <li><span class="mono">v4</span> — approved by Mira · 2026-04-01 · <span class="diff-badge">+3 / −1</span> · <a class="link">view diff</a></li>
+              <li><span class="mono">v3</span> — approved by Dr. Kahn · 2026-03-12 · <span class="diff-badge">+8 / −4</span> · <a class="link">view diff</a></li>
+              <li><span class="mono">v2</span> — approved by Mira · 2026-02-15 · <span class="diff-badge">+2 / 0</span> · <a class="link">view diff</a></li>
+              <li><span class="mono">v1</span> — initial · 2026-01-04 · <a class="link">view</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
     <!-- ISSUES LIST                                                 -->
     <!-- ========================================================== -->
     <section class="page" data-page="issues">

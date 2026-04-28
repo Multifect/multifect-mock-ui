@@ -198,4 +198,70 @@
       applyRole(e.target.value);
     }
   });
+
+  // ===== Settings page interactions =====
+  document.querySelectorAll('.doc-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.doc-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelectorAll('.doc-view').forEach(v => v.classList.remove('active'));
+      const target = document.querySelector('.doc-view[data-doc-view="' + item.dataset.doc + '"]');
+      if (target) target.classList.add('active');
+      const hist = document.getElementById('doc-history');
+      if (hist) hist.hidden = true;
+    });
+  });
+  document.addEventListener('click', (e) => {
+    const action = e.target.dataset && e.target.dataset.docAction;
+    if (!action) return;
+    if (action === 'history') {
+      const hist = document.getElementById('doc-history');
+      if (hist) hist.hidden = !hist.hidden;
+    } else if (action === 'approve') {
+      const view = e.target.closest('.doc-view');
+      if (view) {
+        const banner = view.querySelector('.doc-banner');
+        if (banner) banner.remove();
+        const version = view.querySelector('.doc-version');
+        if (version) version.textContent = version.textContent.replace(' (proposed)', ' (live)');
+        const span = document.createElement('span');
+        span.className = 'pill pill-ok';
+        span.textContent = '● Approved · live';
+        e.target.replaceWith(span);
+      }
+      const railItem = document.querySelector('.doc-item[data-doc="budget"] .pill');
+      if (railItem) { railItem.className = 'pill pill-ok'; railItem.textContent = '● live'; }
+    } else if (action === 'edit') {
+      const view = e.target.closest('.doc-view');
+      const body = view && view.querySelector('.doc-body pre');
+      if (!body) return;
+      const ta = document.createElement('textarea');
+      ta.className = 'doc-editor';
+      ta.value = body.textContent;
+      body.replaceWith(ta);
+      e.target.textContent = 'Submit for sign-off';
+      e.target.dataset.docAction = 'submit';
+    } else if (action === 'submit') {
+      const view = e.target.closest('.doc-view');
+      const ta = view && view.querySelector('.doc-editor');
+      if (ta) {
+        const pre = document.createElement('pre');
+        pre.textContent = ta.value;
+        ta.replaceWith(pre);
+      }
+      if (!view.querySelector('.doc-banner')) {
+        const b = document.createElement('div');
+        b.className = 'doc-banner doc-banner-warn';
+        b.innerHTML = '⚠ <b>Pending sign-off.</b> Submitted just now.';
+        view.insertBefore(b, view.firstChild);
+      }
+      e.target.textContent = 'Edit';
+      e.target.dataset.docAction = 'edit';
+    }
+  });
+  const histClose = document.getElementById('doc-history-close');
+  if (histClose) histClose.addEventListener('click', () => {
+    const h = document.getElementById('doc-history');
+    if (h) h.hidden = true;
+  });
 })();
