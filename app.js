@@ -305,4 +305,12 @@
       if (panel) panel.classList.add('active');
     });
   });
+  // Filter chip toggle (Issues page)
+  document.querySelectorAll('.filter-row .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const row = chip.closest('.filter-row');
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+    });
+  });
 })();
