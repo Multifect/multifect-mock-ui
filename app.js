@@ -288,6 +288,7 @@
       // Extract name: button text is "Chat with [Name] AI" → grab [Name]
       const match = btn.textContent.trim().match(/^Chat with (.+?) AI$/);
       if (match) showChatReadonlyBanner(match[1]);
+      else hideChatReadonlyBanner();
       show('agent-chat');
     });
   });
