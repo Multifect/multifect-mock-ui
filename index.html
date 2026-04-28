@@ -141,6 +141,234 @@
     </section>
 
     <!-- ========================================================== -->
+    <!-- COCKPIT (admin only)                                        -->
+    <!-- ========================================================== -->
+    <section class="page" data-page="cockpit">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ Cockpit — Org Efficiency</div>
+          <h1 class="page-title">This week, AI gave you back <em>312 hours.</em></h1>
+          <div class="page-sub">Week of <span class="mono">21 APR — 27 APR 2026</span> · workspace <b>parasail</b></div>
+        </div>
+        <div class="head-actions">
+          <div class="role-switcher">
+            <span class="rs-label">View as</span>
+            <select class="rs-select" id="role-select-cockpit">
+              <option value="admin" selected>Admin · Mira H.</option>
+              <option value="employee">Employee · James R.</option>
+            </select>
+          </div>
+          <div class="seg"><button>7d</button><button class="on">30d</button><button>90d</button><button>YTD</button></div>
+        </div>
+      </header>
+
+      <!-- HERO: 3 numbers -->
+      <div class="cockpit-hero">
+        <div class="hero-stat">
+          <div class="hero-label">复合效率指数</div>
+          <div class="hero-num">78<span class="hero-of">/100</span></div>
+          <div class="hero-trend up">▲ 6 wk-over-wk</div>
+          <svg class="hero-spark" viewBox="0 0 120 28" preserveAspectRatio="none">
+            <path d="M0,22 L20,18 L40,16 L60,12 L80,14 L100,8 L120,6" fill="none" stroke="#c23b22" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-label">节省人时 / 本周</div>
+          <div class="hero-num">312<span class="hero-of">hrs</span></div>
+          <div class="hero-sub">≈ 8 个 FTE 的工作量</div>
+          <div class="hero-trend up">▲ 24% wk-over-wk</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-label">准确率</div>
+          <div class="hero-num">94.2<span class="hero-of">%</span></div>
+          <div class="hero-sub">退回率 5.8%</div>
+          <div class="hero-trend up">▲ 1.1pp wk-over-wk</div>
+        </div>
+      </div>
+
+      <!-- Workflow turnaround AI vs baseline -->
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">Fig. 1</div><h3>Workflow turnaround — AI vs Q3 2025 baseline</h3></div>
+          <div class="panel-controls"><div class="seg sm"><button class="on">Avg</button><button>p50</button><button>p95</button></div></div>
+        </div>
+        <div class="wf-compare">
+          <div class="wf-row">
+            <div class="wf-name">Reimbursement Approval</div>
+            <div class="wf-bars">
+              <div class="wf-bar wf-bar-base" style="width:78%"><span>4.2 days (baseline)</span></div>
+              <div class="wf-bar wf-bar-now" style="width:22%"><span>1.2 days (now)</span></div>
+            </div>
+            <div class="wf-delta">−71%</div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-name">Bug Triage</div>
+            <div class="wf-bars">
+              <div class="wf-bar wf-bar-base" style="width:62%"><span>2.8 days</span></div>
+              <div class="wf-bar wf-bar-now" style="width:38%"><span>1.7 days</span></div>
+            </div>
+            <div class="wf-delta">−39%</div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-name">Feature Dev — Spec to Merge</div>
+            <div class="wf-bars">
+              <div class="wf-bar wf-bar-base" style="width:90%"><span>11 days</span></div>
+              <div class="wf-bar wf-bar-now" style="width:55%"><span>6.7 days</span></div>
+            </div>
+            <div class="wf-delta">−39%</div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-name">Customer Support Tier 1</div>
+            <div class="wf-bars">
+              <div class="wf-bar wf-bar-base" style="width:48%"><span>14 hrs</span></div>
+              <div class="wf-bar wf-bar-now" style="width:11%"><span>3.2 hrs</span></div>
+            </div>
+            <div class="wf-delta">−77%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottlenecks -->
+      <div class="panel">
+        <div class="panel-head"><div><div class="eyebrow">Fig. 2</div><h3>瓶颈识别 — 最耗时的 workflow 环节</h3></div></div>
+        <table class="data-table">
+          <thead><tr><th>Workflow</th><th>Step</th><th>Avg time at step</th><th>Routed to</th><th>Suggestion</th></tr></thead>
+          <tbody>
+            <tr><td>Feature Dev</td><td>Spec Review</td><td>3.4 days</td><td>Human (PM)</td><td>Add spec-reviewer agent for first pass</td></tr>
+            <tr><td>Reimbursement</td><td>CFO Review (&gt;$500)</td><td>1.8 days</td><td>Human (CFO)</td><td>Raise auto-approve ceiling to $750</td></tr>
+            <tr><td>Bug Triage</td><td>Repro confirmation</td><td>14 hrs</td><td>Human (QA)</td><td>qa-spotter handles 60% — train on Safari paths</td></tr>
+            <tr><td>Customer Support</td><td>Escalation routing</td><td>2.1 hrs</td><td>Mixed</td><td>Already AI-handled; investigate edge cases</td></tr>
+            <tr><td>Feature Dev</td><td>QA pre-merge</td><td>9 hrs</td><td>Human (QA)</td><td>code-reviewer + qa-spotter chain</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 运营 section separator -->
+      <div class="cockpit-ops-header">
+        <div class="eyebrow">§ Operations</div>
+        <h2>运营 — token, activity, infrastructure</h2>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="stat-label">Active issues</div><div class="stat-num">14</div><div class="stat-trend up">▲ 3 since Friday</div></div>
+        <div class="stat"><div class="stat-label">Completed / wk</div><div class="stat-num">42</div><div class="stat-trend up">▲ 18% wk-over-wk</div></div>
+        <div class="stat"><div class="stat-label">Agents online</div><div class="stat-num">7<span class="stat-of">/ 9</span></div><div class="stat-trend">2 idle, 0 offline</div></div>
+        <div class="stat stat-accent"><div class="stat-label">Budget burn</div><div class="stat-num">$3,240</div><div class="stat-trend">of $4,800 monthly cap</div><div class="stat-meter"><div style="width:67%"></div></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Fig. 1</div>
+              <h3>Token consumption — last 30 days</h3>
+            </div>
+            <div class="panel-controls">
+              <div class="seg sm">
+                <button class="on">By agent</button><button>By workflow</button><button>By issue</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart">
+            <svg viewBox="0 0 720 240" preserveAspectRatio="none">
+              <!-- gridlines -->
+              <g stroke="rgba(26,26,23,0.08)" stroke-width="1">
+                <line x1="0" y1="40" x2="720" y2="40"/>
+                <line x1="0" y1="100" x2="720" y2="100"/>
+                <line x1="0" y1="160" x2="720" y2="160"/>
+                <line x1="0" y1="220" x2="720" y2="220"/>
+              </g>
+              <!-- area fills (stacked) -->
+              <path d="M0,220 L0,180 L40,160 L80,170 L120,140 L160,150 L200,120 L240,130 L280,90 L320,100 L360,75 L400,85 L440,70 L480,60 L520,80 L560,55 L600,65 L640,40 L680,50 L720,30 L720,220 Z" fill="#c23b22" opacity="0.85"/>
+              <path d="M0,220 L0,200 L40,185 L80,195 L120,175 L160,180 L200,160 L240,170 L280,140 L320,150 L360,130 L400,135 L440,120 L480,115 L520,130 L560,110 L600,120 L640,95 L680,105 L720,85 L720,220 Z" fill="#1a1a17" opacity="0.92"/>
+              <path d="M0,220 L0,212 L40,205 L80,210 L120,200 L160,205 L200,195 L240,200 L280,180 L320,185 L360,175 L400,180 L440,170 L480,165 L520,178 L560,160 L600,165 L640,148 L680,155 L720,140 L720,220 Z" fill="#b8932f" opacity="0.95"/>
+            </svg>
+            <div class="chart-x">
+              <span>Mar 28</span><span>Apr 04</span><span>Apr 11</span><span>Apr 18</span><span>Apr 25</span>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#1a1a17"></span> finance-agent <span class="legend-val">1.12M</span></div>
+            <div class="legend-item"><span class="dot" style="background:#c23b22"></span> code-reviewer <span class="legend-val">782K</span></div>
+            <div class="legend-item"><span class="dot" style="background:#b8932f"></span> qa-spotter <span class="legend-val">516K</span></div>
+            <div class="legend-item muted"><span class="dot" style="background:#7a7a73"></span> 4 others <span class="legend-val">— combined</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Fig. 2</div>
+              <h3>Live activity feed</h3>
+            </div>
+            <div class="panel-controls">
+              <select class="select-mini"><option>All actors</option></select>
+              <select class="select-mini"><option>All workflows</option></select>
+            </div>
+          </div>
+
+          <ul class="feed">
+            <li>
+              <div class="feed-time mono">09:11:42</div>
+              <div class="feed-actor"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div></div>
+              <div class="feed-body">
+                <b>finance-agent</b> approved <a class="link">RMB-042 — "Q1 client dinner"</a> at <em>Finance Review</em>
+                <div class="feed-meta">amount $312 — under auto-approve threshold</div>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:54:09</div>
+              <div class="feed-actor"><div class="avatar avatar-human">JR</div></div>
+              <div class="feed-body">
+                <b>James R.</b> rejected <a class="link">BUG-0117 — "401 on /me endpoint"</a> at <em>QA Review</em>
+                <div class="feed-meta">"Repro steps don't include Safari path. Send back."</div>
+              </div>
+            </li>
+            <li class="feed-now">
+              <div class="feed-time mono">08:40:00</div>
+              <div class="feed-actor"><div class="avatar" style="background:#c23b22;color:#f5f1e8">C</div></div>
+              <div class="feed-body">
+                <b>code-reviewer</b> submitted output on <a class="link">FEAT-093 — "Bulk export CSV"</a>
+                <div class="feed-meta">file <span class="mono">review_notes.md</span> · 4.1KB · 12 findings</div>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:22:31</div>
+              <div class="feed-actor"><div class="avatar avatar-human">MH</div></div>
+              <div class="feed-body">
+                <b>Mira H.</b> created <a class="link">RMB-043 — "Conference travel"</a> from <em>Reimbursement Approval</em>
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">08:01:08</div>
+              <div class="feed-actor"><div class="avatar" style="background:#b8932f;color:#1a1a17">Q</div></div>
+              <div class="feed-body">
+                <b>qa-spotter</b> escalated <a class="link">RMB-040</a> — amount exceeds $500 ceiling, routing to CFO
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">07:48:54</div>
+              <div class="feed-actor"><div class="avatar avatar-human">DK</div></div>
+              <div class="feed-body">
+                <b>Dr. Kahn</b> updated workflow <a class="link">Reimbursement Approval v3</a> — added CFO branch over $500
+              </div>
+            </li>
+            <li>
+              <div class="feed-time mono">07:30:11</div>
+              <div class="feed-actor"><div class="avatar" style="background:#1a1a17;color:#f5f1e8">F</div></div>
+              <div class="feed-body">
+                <b>finance-agent</b> processed payment for <a class="link">RMB-039</a> — confirmation <span class="mono">TX-7740812</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================== -->
     <!-- ISSUES LIST                                                 -->
     <!-- ========================================================== -->
     <section class="page" data-page="issues">
