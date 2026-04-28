@@ -268,4 +268,17 @@
     const h = document.getElementById('doc-history');
     if (h) h.hidden = true;
   });
+
+  // ===== My AI tabs =====
+  document.querySelectorAll('.myai-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabs = tab.parentElement;
+      tabs.querySelectorAll('.myai-tab').forEach(t => t.classList.remove('on'));
+      tab.classList.add('on');
+      const root = tab.closest('.myai-side');
+      root.querySelectorAll('.myai-panel').forEach(p => p.classList.remove('active'));
+      const panel = root.querySelector('.myai-panel[data-myai-panel="' + tab.dataset.myaiTab + '"]');
+      if (panel) panel.classList.add('active');
+    });
+  });
 })();

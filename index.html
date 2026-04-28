@@ -567,6 +567,170 @@
     </section>
 
     <!-- ========================================================== -->
+    <!-- MY AI                                                       -->
+    <!-- ========================================================== -->
+    <section class="page page-myai" data-page="my-ai">
+      <header class="page-head">
+        <div>
+          <div class="eyebrow">§ My AI · Personal twin</div>
+          <h1 class="page-title"><em>Mira AI</em> — your digital twin</h1>
+          <div class="page-sub">Trained on your chat history, decisions, and preferences. You have full control.</div>
+        </div>
+        <div class="head-actions">
+          <div class="role-switcher">
+            <span class="rs-label">View as</span>
+            <select class="rs-select" id="role-select-myai">
+              <option value="admin" selected>Admin · Mira H.</option>
+              <option value="employee">Employee · James R.</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="myai-layout">
+        <!-- LEFT: chat -->
+        <div class="myai-chat">
+          <div class="chat-banner">
+            <div class="avatar avatar-sm" style="background:#1a1a17;color:#f5f1e8">M<span class="ai-badge">AI</span></div>
+            <div>
+              <b>Mira AI</b> · 完整权限 — 你与自己的 AI 分身对话, 有完整 read/write 访问.
+            </div>
+          </div>
+          <div class="chat-stream">
+            <div class="msg msg-ai">
+              <div class="msg-actor">Mira AI</div>
+              <div class="msg-body">早上好 Mira. 你这周还有 3 个待批的 reimbursement, 都在 $500 以下, 我可以按规则代你批吗?</div>
+            </div>
+            <div class="msg msg-me">
+              <div class="msg-actor">You</div>
+              <div class="msg-body">先批 RMB-041 和 042. RMB-043 等我看一下.</div>
+            </div>
+            <div class="msg msg-ai">
+              <div class="msg-actor">Mira AI</div>
+              <div class="msg-body">好. 已批 RMB-041 ($82) 和 RMB-042 ($312). RMB-043 ($1,140) 已留在你的 queue, 它超过 $500 ceiling, 按现行规则需要 CFO 审, 我会在你 review 后 route.</div>
+            </div>
+          </div>
+          <div class="chat-input">
+            <textarea placeholder="跟你的 AI 说话..."></textarea>
+            <button class="btn btn-primary">Send</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: tabbed sections -->
+        <div class="myai-side">
+          <div class="myai-tabs">
+            <button class="myai-tab on" data-myai-tab="persona">Persona</button>
+            <button class="myai-tab" data-myai-tab="rules">Delegation</button>
+            <button class="myai-tab" data-myai-tab="audit">Audit Log</button>
+          </div>
+
+          <div class="myai-panel active" data-myai-panel="persona">
+            <div class="panel-controls">
+              <input class="myai-search" placeholder="search what your twin knows..." />
+              <div class="seg sm"><button class="on">All</button><button>事实</button><button>偏好</button><button>决策风格</button></div>
+            </div>
+            <ul class="persona-list">
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">决策风格</span><span class="persona-conf">conf: 0.92</span></div>
+                <div class="persona-text">倾向于让 finance-agent 处理 small reimbursements 自己只 review &gt; $500.</div>
+                <div class="persona-source">from 14 chats with finance-agent · last 30 days</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">偏好</span><span class="persona-conf">conf: 0.88</span></div>
+                <div class="persona-text">不喜欢 Friday 4pm 之后开会, 倾向 async update.</div>
+                <div class="persona-source">from calendar + slack patterns</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">事实</span><span class="persona-conf">conf: 1.00</span></div>
+                <div class="persona-text">OOO May 6 – May 13. 代理人 James R.</div>
+                <div class="persona-source">from confirmed_arrangements.md</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">决策风格</span><span class="persona-conf">conf: 0.79</span></div>
+                <div class="persona-text">Bug triage 更看重 reproducibility 而非 severity claim, 没有 Safari/Firefox repro 通常 send back.</div>
+                <div class="persona-source">from 8 historical rejections in Bug Triage</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">偏好</span><span class="persona-conf">conf: 0.81</span></div>
+                <div class="persona-text">回复 customer support escalation 倾向使用 "我们" 而非 "公司" / "team", 语气偏温度.</div>
+                <div class="persona-source">from outbound message style analysis</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="persona-card">
+                <div class="persona-meta"><span class="persona-tag">习惯</span><span class="persona-conf">conf: 0.74</span></div>
+                <div class="persona-text">早上 8:30–10:00 是 review window, 这段时间不主动 ping.</div>
+                <div class="persona-source">from response time patterns</div>
+                <div class="persona-acts"><a class="link">Edit</a> · <a class="link">Pin</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="myai-panel" data-myai-panel="rules">
+            <div class="panel-controls"><button class="btn btn-primary">+ New Rule</button></div>
+            <ul class="rule-list">
+              <li class="rule-card">
+                <div class="rule-head">
+                  <b>Auto-approve small reimbursements</b>
+                  <span class="pill pill-ok">● Active</span>
+                </div>
+                <div class="rule-body">
+                  <div><span class="rule-key">When:</span> reimbursement &lt; $500 AND submitter is direct report</div>
+                  <div><span class="rule-key">Then:</span> auto-approve</div>
+                  <div><span class="rule-key">Scope:</span> always</div>
+                </div>
+                <div class="rule-foot"><a class="link">Edit</a> · <a class="link">Pause</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="rule-card">
+                <div class="rule-head">
+                  <b>OOO delegation to James</b>
+                  <span class="pill pill-ok">● Active</span>
+                </div>
+                <div class="rule-body">
+                  <div><span class="rule-key">When:</span> I am OOO AND requires my action AND not "compensation"</div>
+                  <div><span class="rule-key">Then:</span> route to James R. with summary</div>
+                  <div><span class="rule-key">Scope:</span> May 6 – May 13, 2026</div>
+                </div>
+                <div class="rule-foot"><a class="link">Edit</a> · <a class="link">Pause</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+              <li class="rule-card">
+                <div class="rule-head">
+                  <b>Reject bug reports without repro</b>
+                  <span class="pill pill-ok">● Active</span>
+                </div>
+                <div class="rule-body">
+                  <div><span class="rule-key">When:</span> bug report missing reproduction steps OR no env info</div>
+                  <div><span class="rule-key">Then:</span> send back with templated request for missing info</div>
+                  <div><span class="rule-key">Scope:</span> always</div>
+                </div>
+                <div class="rule-foot"><a class="link">Edit</a> · <a class="link">Pause</a> · <a class="link link-warn">Delete</a></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="myai-panel" data-myai-panel="audit">
+            <div class="panel-controls">
+              <div class="seg sm"><button class="on">All</button><button>Approved</button><button>Rejected</button><button>Replied</button><button>Escalated</button></div>
+            </div>
+            <ul class="audit-list">
+              <li><span class="mono">09:11</span> · <b>Approved</b> RMB-042 ($312) — rule "auto-approve &lt; $500"</li>
+              <li><span class="mono">08:54</span> · <b>Replied</b> to slack DM from Priya about QA capacity — "James will follow up"</li>
+              <li><span class="mono">08:22</span> · <b>Escalated</b> RMB-041 ($621) — rule "&gt; $500 → CFO route"</li>
+              <li><span class="mono">07:48</span> · <b>Approved</b> RMB-040 ($88) — rule "auto-approve &lt; $500"</li>
+              <li><span class="mono">Yesterday 17:40</span> · <b>Sent back</b> BUG-0118 — rule "missing repro steps"</li>
+              <li><span class="mono">Yesterday 14:01</span> · <b>Replied</b> to Dr. Kahn about Q2 hiring freeze — drew from confirmed_arrangements.md</li>
+              <li><span class="mono">Yesterday 11:32</span> · <b>Approved</b> RMB-039 ($410) — rule "auto-approve &lt; $500"</li>
+              <li><span class="mono">Yesterday 09:08</span> · <b>Escalated</b> code merge to main missing 2nd reviewer — rule from rules.md</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
     <!-- ISSUES LIST                                                 -->
     <!-- ========================================================== -->
     <section class="page" data-page="issues">
