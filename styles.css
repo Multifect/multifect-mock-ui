@@ -2072,3 +2072,29 @@ body.role-admin    [data-role-only="employee"] { display: none !important; }
   font-style: italic;
 }
 .nav-demo .nav-num { color: #b8932f; }
+
+/* ===== Dashboard — personal AI status panel ===== */
+.ai-status-body { padding: 4px 4px 12px; }
+.ai-status-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ai-status-name { font-weight: 600; font-size: 14px; }
+.ai-status-meta { font-size: 12px; color: #7a7a73; }
+.ai-status-stats { display: flex; gap: 24px; padding: 12px 0; border-top: 1px dashed rgba(26,26,23,0.12); border-bottom: 1px dashed rgba(26,26,23,0.12); margin-bottom: 12px; }
+.ai-status-stats > div { display: flex; flex-direction: column; }
+.ai-status-stats b { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 500; }
+.ai-status-stats span { font-size: 11px; color: #7a7a73; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ===== Twin AI badge on avatar ===== */
+.avatar .ai-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  background: #c23b22;
+  color: #f5f1e8;
+  font-family: 'Geist Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1.5px solid #f5f1e8;
+  letter-spacing: 0.04em;
+}
