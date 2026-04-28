@@ -2293,3 +2293,8 @@ body.role-admin    [data-role-only="employee"] { display: none !important; }
 .constraint-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
 .constraint-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .constraint-arrow { color: #c23b22; font-family: 'Geist Mono', monospace; }
+
+/* ===== Sidebar role switcher ===== */
+.sidebar-role-switcher { display: flex; align-items: center; gap: 8px; padding: 10px 18px 14px; font-family: 'Geist Mono', monospace; font-size: 12px; }
+.sidebar-role-switcher .rs-label { color: #7a7a73; text-transform: uppercase; letter-spacing: 0.06em; }
+.sidebar-role-switcher .rs-select { border: 1px solid rgba(26,26,23,0.12); border-radius: 4px; background: rgba(26,26,23,0.04); font-family: 'Geist', sans-serif; font-size: 12px; font-weight: 500; color: #1a1a17; padding: 3px 6px; cursor: pointer; }
